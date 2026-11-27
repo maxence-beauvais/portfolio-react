@@ -6,28 +6,27 @@ a{color:#1a56b0}
 header{padding-bottom:1rem;border-bottom:1px solid #ddd;margin-bottom:1.5rem}
 .center-select {
     text-align: center;
-    
-    border-radius: 15px; 
-    
+
+    border-radius: 15px;
+
     background: linear-gradient(135deg, #E2A3E2, #96C4D9);
-    
+
     border: none;
-    color: white; 
+    color: white;
     padding: 5px 10px;
     cursor: pointer;
     font-family: inherit;
 }
 
 .center-select option {
-    color: black; 
-    background-color: white; 
+    color: black;
+    background-color: white;
 }
 
 header nav:nth-of-type(2) {
     justify-content: center;
 }
 
-/* Centrage de l'en-tête */
 .text-center {
     text-align: center;
 }
@@ -60,7 +59,6 @@ a {
     display: inline-block;
 }
 
-/* Couleur adaptée pour les icônes à l'intérieur des liens */
 a i {
     color: #96C4D9;
 }
@@ -72,7 +70,6 @@ a i {
     border-radius: 4px;
 }
 
-
 .fa, .fas, .fab, .fa-solid, .fa-brands {
     margin-right: 0.4rem;
     background: linear-gradient(135deg, #E2A3E2, #96C4D9);
@@ -82,14 +79,12 @@ a i {
     display: inline-block;
 }
 
-
-
 .profil-pic {
     float: right;
     margin-left: 1.5rem;
-    margin-top: 5rem; /* Décale la photo sous la ligne du titre */
+    margin-top: 5rem;
     margin-bottom: 0.5rem;
-    width: 180px;     /* Légère réduction pour équilibrer la hauteur */
+    width: 180px;
     height: 250px;
     object-fit: cover;
     object-position: top;
@@ -112,12 +107,10 @@ p{margin:0 0 .75rem}
 nav{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.25rem 1rem}
 .small{color:#666;font-size:.9rem}
 
-/* Listes */
 ul.plain{list-style:none;padding:0;margin:0}
 ul.plain li{margin-bottom:.25rem}
 ul.plain ul { padding-left: 1.5rem; margin-top: 0.25rem; list-style-type: disc; }
 
-/* Outils */
 .tools-list {
     list-style: none;
     padding: 0;
@@ -127,10 +120,9 @@ ul.plain ul { padding-left: 1.5rem; margin-top: 0.25rem; list-style-type: disc; 
     margin-top: 0.5rem;
 }
 
-/* Compétences */
 .skill {
     display: grid;
-    grid-template-columns: 130px 1fr 3rem; /* 130px au lieu de 100px */
+    grid-template-columns: 130px 1fr 3rem;
     gap: .75rem;
     align-items: center;
     margin-bottom: .5rem;
@@ -150,7 +142,6 @@ ul.plain ul { padding-left: 1.5rem; margin-top: 0.25rem; list-style-type: disc; 
 .skill b{font-weight:400;text-align:right}
 article{margin-bottom:1.25rem}
 
-/* Espacement des icônes */
 .fa, .fas, .fab, .fa-solid, .fa-brands {
     margin-right: 0.4rem;
 }
@@ -171,7 +162,7 @@ article{margin-bottom:1.25rem}
         margin-left: 25px;
     }
     .skill {
-        grid-template-columns: 1fr 2.6rem;   
+        grid-template-columns: 1fr 2.6rem;
         gap: .25rem .5rem;
     }
     .skill > span { grid-column: 1; }
@@ -184,12 +175,12 @@ article{margin-bottom:1.25rem}
 }
 
 body.dark-theme {
-    background-color: #1e1e1e; 
-    color: #e0e0e0; 
+    background-color: #1e1e1e;
+    color: #e0e0e0;
 }
 
 body.dark-theme header,
-body.dark-theme h1, 
+body.dark-theme h1,
 body.dark-theme h2 {
     border-bottom: 1px solid #444;
 }
@@ -201,10 +192,6 @@ body.dark-theme .small {
 body.dark-theme .bar {
     background: #333;
 }
-
-/* ==========================================
-   Section Glassmorphism (Effet Verre Dépoli)
-   ========================================== */
 
 .glass-section {
     background: rgba(255, 255, 255, 0.45);
@@ -272,10 +259,6 @@ body.dark-theme .filtre-btn.actif {
     color: #fff;
 }
 
-/* ==========================================
-   Groupe du projet (onglets membres)
-   ========================================== */
-
 .small .filtre-btn {
     margin-left: .6rem;
     padding: .15rem .7rem;
@@ -295,7 +278,7 @@ body.dark-theme .filtre-btn.actif {
 }
 
 .membre-fiche {
-    display: flow-root; /* la photo flottante ne déborde pas */
+    display: flow-root;
 }
 
 .membre-fiche h4 {
@@ -332,4 +315,48 @@ body.dark-theme .equipe {
         display: block;
         margin: 0 auto 1rem;
     }
+}
+
+.projet-image {
+    float: right;
+    width: 200px;
+    height: 150px;
+    object-fit: cover;
+    margin: 0 0 .75rem 1.25rem;
+    border-radius: 12px;
+    border: 1px solid rgba(226, 163, 226, 0.35);
+}
+
+.projet-carte {
+    display: flow-root;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+}
+
+.projet-carte > h3:first-of-type {
+    margin-top: 0;
+}
+
+.projet-carte .equipe {
+    clear: both;
+}
+
+@media (max-width: 520px) {
+    .projet-image {
+        float: none;
+        display: block;
+        width: 100%;
+        height: auto;
+        max-height: 200px;
+        margin: 0 0 1rem;
+    }
+}
+
+.filtre-btn:focus-visible {
+    outline: 2px solid #96C4D9;
+    outline-offset: 2px;
+}
+
+body.dark-theme .projet-carte .small {
+    color: #bbb;
 }
