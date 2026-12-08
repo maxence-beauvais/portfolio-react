@@ -6,6 +6,7 @@ import usePageMeta from '../hooks/usePageMeta'
 import interets from '../data/interets'
 import NotFound from './NotFound'
 import Wrapped from '../components/Wrapped'
+import Drapeau from '../components/Drapeau'
 
 // Carte d'équipe : logo à gauche, texte à droite.
 // Si le logo est introuvable, on affiche les initiales de l'équipe à la place.
@@ -72,7 +73,8 @@ CarteEquipe.propTypes = {
 };
 
 // Onglets photo : un bouton par photo, une seule photo affichée à la fois.
-// Si une photo est introuvable, un cadre « Photo à venir » s'affiche à la place.
+// Si une photo est introuvable (ex. en prod, où les photos non libres de droits
+// ne sont pas publiées), un cadre avec le trophée et le nom du tournoi la remplace.
 function OngletsPhotos({ photos, lang, id }) {
   const [actif, setActif] = useState(0);
   const [manquantes, setManquantes] = useState({});
@@ -115,8 +117,9 @@ function OngletsPhotos({ photos, lang, id }) {
       >
         {manquantes[photo.src] ? (
           <div className="photo-a-venir">
-            <i className="fa-regular fa-image" aria-hidden="true"></i>
-            {lang === 'fr' ? "Photo à venir" : "Photo coming soon"}
+            <i className="fa-solid fa-trophy" aria-hidden="true"></i>
+            <strong>{photo.onglet}</strong>
+            <span>{photo.alt[lang]}</span>
           </div>
         ) : (
           <img
@@ -126,7 +129,7 @@ function OngletsPhotos({ photos, lang, id }) {
             onError={() => setManquantes((m) => ({ ...m, [photo.src]: true }))}
           />
         )}
-        {photo.credit && (
+        {photo.credit && !manquantes[photo.src] && (
           <figcaption>{lang === 'fr' ? "Photo" : "Photo"} : {photo.credit}</figcaption>
         )}
       </figure>
@@ -225,13 +228,63 @@ CarteJoueurs.propTypes = {
   lang: PropTypes.string.isRequired
 };
 
-// Carte de jeu : image en haut, nom + étiquette + texte en dessous.
+// Haut de la carte de jeu : le clip s'il existe, sinon l'image, sinon une bannière
+// aux couleurs du jeu. Si un fichier est introuvable (ex. image gardée en local
+// et absente en prod), on passe automatiquement au suivant.
+function MediaJeu({ jeu, lang }) {
+  const [clipOk, setClipOk] = useState(Boolean(jeu.clip));
+  const [imageOk, setImageOk] = useState(Boolean(jeu.image));
+
+  if (clipOk) {
+    // Le clip tourne en boucle, sans son, comme un GIF. Si l'utilisateur a demandé
+    // de réduire les animations, il ne démarre pas tout seul : il garde les contrôles.
+    const reduire = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    return (
+      <video
+        className="carte-jeu-image"
+        src={jeu.clip}
+        poster={imageOk ? jeu.image : undefined}
+        autoPlay={!reduire}
+        loop
+        muted
+        controls={reduire}
+        playsInline
+        preload={reduire ? 'metadata' : 'auto'}
+        aria-label={lang === 'fr' ? `Clip de mes meilleurs moments sur ${jeu.nom}` : `Clip of my best moments in ${jeu.nom}`}
+        onError={() => setClipOk(false)}
+      />
+    )
+  }
+
+  if (imageOk) {
+    return (
+      <img src={jeu.image} alt={jeu.nom} className="carte-jeu-image" loading="lazy" onError={() => setImageOk(false)} />
+    )
+  }
+
+  return (
+    <div className="carte-jeu-image carte-jeu-banniere" aria-hidden="true">
+      <i className={jeu.icone || 'fa-solid fa-gamepad'}></i>
+      <span>{jeu.nom}</span>
+    </div>
+  )
+}
+
+MediaJeu.propTypes = {
+  jeu: PropTypes.shape({
+    nom: PropTypes.string.isRequired,
+    clip: PropTypes.string,
+    image: PropTypes.string,
+    icone: PropTypes.string
+  }).isRequired,
+  lang: PropTypes.string.isRequired
+};
+
+// Carte de jeu : clip ou image en haut, nom + étiquette + texte en dessous.
 function CarteJeu({ jeu, lang }) {
   return (
     <article className={`carte-jeu${jeu.theme ? ` jeu-${jeu.theme}` : ''}`}>
-      {jeu.image && (
-        <img src={jeu.image} alt={jeu.nom} className="carte-jeu-image" loading="lazy" />
-      )}
+      <MediaJeu jeu={jeu} lang={lang} />
       <div className="carte-jeu-corps">
         {jeu.tag && <span className="carte-jeu-tag">{jeu.tag[lang]}</span>}
         <h3>{jeu.nom}</h3>
@@ -245,9 +298,77 @@ CarteJeu.propTypes = {
   jeu: PropTypes.shape({
     nom: PropTypes.string.isRequired,
     theme: PropTypes.string,
+    clip: PropTypes.string,
     image: PropTypes.string,
+    icone: PropTypes.string,
     tag: PropTypes.object,
     texte: PropTypes.object.isRequired
+  }).isRequired,
+  lang: PropTypes.string.isRequired
+};
+
+// Une photo de voyage, remplacée par un cadre « Photo à venir » si le fichier
+// n'existe pas encore. En dev, le cadre indique le chemin où mettre la photo.
+function PhotoVoyage({ photo, lang }) {
+  const [ok, setOk] = useState(true);
+
+  return (
+    <figure className="pays-photo">
+      {ok ? (
+        <img src={photo.src} alt={photo.alt[lang]} loading="lazy" onError={() => setOk(false)} />
+      ) : (
+        <div className="pays-photo-vide">
+          <i className="fa-solid fa-camera" aria-hidden="true"></i>
+          <span>{lang === 'fr' ? "Photo à venir" : "Photo coming soon"}</span>
+          {import.meta.env.DEV && <code>public{photo.src}</code>}
+        </div>
+      )}
+    </figure>
+  )
+}
+
+PhotoVoyage.propTypes = {
+  photo: PropTypes.shape({
+    src: PropTypes.string.isRequired,
+    alt: PropTypes.object.isRequired
+  }).isRequired,
+  lang: PropTypes.string.isRequired
+};
+
+// Carte d'une destination : drapeau + nom, texte, puis photos.
+function CartePays({ pays, lang }) {
+  return (
+    <article className={`carte-pays${pays.theme ? ` pays-${pays.theme}` : ''}`}>
+      <div className="carte-pays-corps">
+        <div className="carte-pays-entete">
+          <h3>
+            {pays.theme && <Drapeau pays={pays.theme} nom={lang === 'fr' ? `Drapeau : ${pays.nom.fr}` : `Flag: ${pays.nom.en}`} />}
+            {pays.nom[lang]}
+          </h3>
+          {pays.annee && <span className="carte-pays-annee">{pays.annee}</span>}
+        </div>
+        {pays.sousTitre && <p className="carte-pays-sous-titre">{pays.sousTitre[lang]}</p>}
+        <p>{pays.texte[lang]}</p>
+        {pays.photos && pays.photos.length > 0 && (
+          <div className="pays-photos">
+            {pays.photos.map((photo) => (
+              <PhotoVoyage key={photo.src} photo={photo} lang={lang} />
+            ))}
+          </div>
+        )}
+      </div>
+    </article>
+  )
+}
+
+CartePays.propTypes = {
+  pays: PropTypes.shape({
+    nom: PropTypes.object.isRequired,
+    sousTitre: PropTypes.object,
+    theme: PropTypes.string,
+    annee: PropTypes.string,
+    texte: PropTypes.object.isRequired,
+    photos: PropTypes.array
   }).isRequired,
   lang: PropTypes.string.isRequired
 };
@@ -294,7 +415,14 @@ function Interet() {
               <CarteEquipe key={equipe.nom} equipe={equipe} lang={lang} />
             ))}
             {section.joueurs && <CarteJoueurs joueurs={section.joueurs} lang={lang} />}
-            {section.wrapped && <Wrapped donnees={section.wrapped} lang={lang} />}
+            {section.pays && (
+              <div className="cartes-pays">
+                {section.pays.map((p) => (
+                  <CartePays key={p.nom.fr} pays={p} lang={lang} />
+                ))}
+              </div>
+            )}
+            {section.wrapped &&<Wrapped donnees={section.wrapped} lang={lang} />}
             {section.jeux && (
               <div className="cartes-jeux">
                 {section.jeux.map((jeu) => (

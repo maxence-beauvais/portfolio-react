@@ -648,8 +648,16 @@ a.filtre-btn.actif i {
     justify-content: center;
     gap: .5rem;
     height: 220px;
+    padding: 1rem;
+    text-align: center;
     color: rgba(255, 255, 255, 0.6);
     font-size: .95rem;
+    background: radial-gradient(circle at center, color-mix(in srgb, var(--equipe-principale) 22%, transparent), transparent 70%);
+}
+
+.photo-a-venir strong {
+    font-size: 1.15rem;
+    color: #fff;
 }
 
 .photo-a-venir i {
@@ -712,6 +720,37 @@ a.filtre-btn.actif i {
     aspect-ratio: 2 / 1;
     object-fit: cover;
     border-bottom: 3px solid var(--jeu-principale);
+}
+
+/* Clip vidéo : format 16:9 des captures de jeu, sans rognage */
+video.carte-jeu-image {
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    background: #000;
+}
+
+/* Bannière de repli quand il n'y a ni clip ni image */
+.carte-jeu-banniere {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    background:
+        radial-gradient(circle at 30% 20%, color-mix(in srgb, var(--jeu-principale) 35%, transparent), transparent 60%),
+        linear-gradient(135deg, var(--jeu-fond), #000);
+    color: var(--jeu-principale);
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+.carte-jeu-banniere i {
+    font-size: 2.5rem;
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    color: var(--jeu-principale) !important;
 }
 
 .carte-jeu-corps {
@@ -1152,6 +1191,160 @@ body.dark-theme .wr-source {
 
 @media (max-width: 700px) {
     .wr-artistes { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ===== Cartes de pays (page Voyage) ===== */
+
+.cartes-pays {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 1rem 0;
+}
+
+.carte-pays {
+    /* Couleur d'accent par défaut, remplacée par le thème de chaque pays */
+    --pays-accent: #96C4D9;
+
+    border-radius: 16px;
+    overflow: hidden;
+    background: #16191f;
+    color: #eef1f6;
+    border: 1px solid color-mix(in srgb, var(--pays-accent) 60%, transparent);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.drapeau {
+    display: inline-block;
+    flex-shrink: 0;
+    height: 1em;
+    line-height: 0;
+    border-radius: 3px;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+
+.drapeau svg {
+    height: 100%;
+    width: auto;
+}
+
+.carte-pays-corps {
+    padding: 1rem 1.25rem 1.25rem;
+}
+
+.carte-pays-entete {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+}
+
+.carte-pays-entete h3 {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    margin: 0;
+    font-size: 1.3rem;
+    color: #fff;
+}
+
+.carte-pays .fa-solid {
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    color: var(--pays-accent) !important;
+}
+
+.carte-pays-annee {
+    font-size: .8rem;
+    font-weight: 700;
+    padding: .15rem .6rem;
+    border-radius: 999px;
+    background: var(--pays-accent);
+    color: #111;
+}
+
+.carte-pays-sous-titre {
+    margin: .2rem 0 0;
+    font-size: .85rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.carte-pays-corps > p:not(.carte-pays-sous-titre) {
+    margin: .75rem 0 0;
+    line-height: 1.6;
+}
+
+.pays-photos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: .6rem;
+    margin-top: 1rem;
+}
+
+.pays-photo {
+    margin: 0;
+    aspect-ratio: 4 / 3;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #0d0f13;
+}
+
+.pays-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .3s;
+}
+
+.pays-photo:hover img {
+    transform: scale(1.04);
+}
+
+.pays-photo-vide {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .3rem;
+    height: 100%;
+    padding: .5rem;
+    text-align: center;
+    border: 2px dashed color-mix(in srgb, var(--pays-accent) 50%, transparent);
+    border-radius: 10px;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: .85rem;
+}
+
+.pays-photo-vide i {
+    font-size: 1.5rem;
+}
+
+.pays-photo-vide code {
+    font-size: .65rem;
+    word-break: break-all;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+/* --- Islande --- */
+.pays-islande {
+    --pays-accent: #5B9BE0;
+}
+
+/* --- Portugal --- */
+.pays-portugal {
+    --pays-accent: #3FB37A;
+}
+
+/* --- Tenerife --- */
+.pays-tenerife {
+    --pays-accent: #FFCC00;
+}
+
+@media (max-width: 560px) {
+    .pays-photos { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 560px) {

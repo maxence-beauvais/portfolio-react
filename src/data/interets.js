@@ -189,13 +189,6 @@ const interets = [
             { nom: "La Fève", topFans: "0,5 %", rang: "11 346", photo: "/images/interets/artistes/la-feve.jpg" }
           ]
         }
-      },
-      {
-        titre: { fr: "Concerts et découvertes", en: "Concerts and discoveries" },
-        texte: {
-          fr: "À compléter : concerts, festivals, instrument pratiqué…",
-          en: "To be completed: concerts, festivals, instrument played…"
-        }
       }
     ]
   },
@@ -204,21 +197,25 @@ const interets = [
     icone: "fa-solid fa-gamepad",
     titre: { fr: "Jeux vidéo", en: "Video games" },
     resume: {
-      fr: "Les jeux vidéo, un loisir qui a aussi nourri ma curiosité pour l'informatique.",
-      en: "Video games, a hobby that also fuelled my curiosity for computer science."
+      fr: "Les jeux vidéo, entre réflexion tactique et maîtrise technique.",
+      en: "Video games, between tactical thinking and technical mastery."
     },
     image: "",
     sections: [
       {
         titre: { fr: "Mes jeux préférés", en: "My favourite games" },
-        // Cartes de jeu : image en haut, texte en dessous.
+        // Cartes de jeu : clip (ou image) en haut, texte en dessous.
         // "theme" ajoute la classe CSS jeu-<theme> (couleurs, dans style.css).
-        // Images : fichiers dans public/images/interets/ (format paysage, environ 2:1)
+        // - clip  : facultatif, ta vidéo de meilleurs moments, dans public/videos/ (mp4, idéalement < 20 Mo)
+        // - image : facultatif, image affichée s'il n'y a pas de clip (et aperçu du clip sinon)
+        // - icone : icône de la bannière affichée s'il n'y a ni clip ni image
+        // Ordre d'affichage : clip, sinon image, sinon bannière aux couleurs du jeu.
         jeux: [
           {
             nom: "Counter-Strike 2",
             theme: "cs2",
-            image: "/images/interets/jeu-cs2.jpg",
+            clip: "/videos/cs2-meilleurs-moments.mp4",
+            icone: "fa-solid fa-crosshairs",
             tag: { fr: "Tactique", en: "Tactics" },
             texte: {
               fr: "Ce qui me plaît dans Counter-Strike 2, c'est l'aspect tactique : chaque round se prépare, entre placements, utilisation des grenades et communication avec l'équipe. Une bonne stratégie peut faire la différence face à des adversaires plus forts individuellement.",
@@ -228,7 +225,8 @@ const interets = [
           {
             nom: "Rocket League",
             theme: "rocket-league",
-            image: "/images/interets/jeu-rocket-league.jpg",
+            clip: "/videos/rocket-league-meilleurs-moments.mp4",
+            icone: "fa-solid fa-car",
             tag: { fr: "Mécanique", en: "Mechanics" },
             texte: {
               fr: "Dans Rocket League, c'est l'aspect mécanique qui m'attire : contrôle de la voiture, aerials, maîtrise du ballon. Chaque technique demande des heures d'entraînement, et réussir enfin un geste qu'on travaille depuis longtemps est une vraie satisfaction.",
@@ -236,13 +234,6 @@ const interets = [
             }
           }
         ]
-      },
-      {
-        titre: { fr: "Le lien avec l'informatique", en: "The link with computer science" },
-        texte: {
-          fr: "À compléter : ce que les jeux vidéo t'ont apporté ou donné envie d'apprendre.",
-          en: "To be completed: what video games brought you or made you want to learn."
-        }
       }
     ]
   },
@@ -258,10 +249,58 @@ const interets = [
     sections: [
       {
         titre: { fr: "Où je suis allé", en: "Where I have been" },
-        texte: {
-          fr: "À compléter : les pays ou villes que tu as visités.",
-          en: "To be completed: the countries or cities you have visited."
-        }
+        // Une carte par destination. "theme" choisit le drapeau (src/components/Drapeau.jsx)
+        // et la couleur d'accent (classe CSS pays-<theme>, dans style.css).
+        // - annee  : facultatif, affichée à côté du nom (ex. "2024")
+        // - photos : chemins depuis public/. Mets tes photos dans public/images/voyage/<dossier>/
+        //            avec ces noms (jpg, format paysage). Tant qu'une photo manque,
+        //            un cadre « Photo à venir » s'affiche à sa place.
+        //            Tu peux ajouter ou retirer des lignes pour avoir plus ou moins de photos.
+        pays: [
+          {
+            nom: { fr: "Islande", en: "Iceland" },
+            theme: "islande",
+            annee: "",
+            texte: {
+              fr: "À compléter : ce que tu as visité et ce qui t'a marqué.",
+              en: "To be completed: what you visited and what stood out to you."
+            },
+            photos: [
+              { src: "/images/voyage/islande/photo-1.jpg", alt: { fr: "Islande, photo 1", en: "Iceland, photo 1" } },
+              { src: "/images/voyage/islande/photo-2.jpg", alt: { fr: "Islande, photo 2", en: "Iceland, photo 2" } },
+              { src: "/images/voyage/islande/photo-3.jpg", alt: { fr: "Islande, photo 3", en: "Iceland, photo 3" } }
+            ]
+          },
+          {
+            nom: { fr: "Portugal", en: "Portugal" },
+            theme: "portugal",
+            annee: "",
+            texte: {
+              fr: "À compléter : ce que tu as visité et ce qui t'a marqué.",
+              en: "To be completed: what you visited and what stood out to you."
+            },
+            photos: [
+              { src: "/images/voyage/portugal/photo-1.jpg", alt: { fr: "Portugal, photo 1", en: "Portugal, photo 1" } },
+              { src: "/images/voyage/portugal/photo-2.jpg", alt: { fr: "Portugal, photo 2", en: "Portugal, photo 2" } },
+              { src: "/images/voyage/portugal/photo-3.jpg", alt: { fr: "Portugal, photo 3", en: "Portugal, photo 3" } }
+            ]
+          },
+          {
+            nom: { fr: "Tenerife", en: "Tenerife" },
+            sousTitre: { fr: "Îles Canaries, Espagne", en: "Canary Islands, Spain" },
+            theme: "tenerife",
+            annee: "",
+            texte: {
+              fr: "À compléter : ce que tu as visité et ce qui t'a marqué.",
+              en: "To be completed: what you visited and what stood out to you."
+            },
+            photos: [
+              { src: "/images/voyage/tenerife/photo-1.jpg", alt: { fr: "Tenerife, photo 1", en: "Tenerife, photo 1" } },
+              { src: "/images/voyage/tenerife/photo-2.jpg", alt: { fr: "Tenerife, photo 2", en: "Tenerife, photo 2" } },
+              { src: "/images/voyage/tenerife/photo-3.jpg", alt: { fr: "Tenerife, photo 3", en: "Tenerife, photo 3" } }
+            ]
+          }
+        ]
       },
       {
         titre: { fr: "Mes prochaines destinations", en: "My next destinations" },
