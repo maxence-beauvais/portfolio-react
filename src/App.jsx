@@ -1,55 +1,63 @@
-import { useEffect, useState } from 'react'
+import { useContext, useEffect, useState } from 'react'
+import { Routes, Route, useLocation } from 'react-router-dom'
 import './App.css'
-import Header from './components/Header'
-import About from './components/About'
-import Parcours from './components/Parcours'
 import './style.css'
-import Competences from './components/Competences';
-import Projets from './components/Projets'
-import Atouts from './components/Atouts'
-import Contact from './components/Contact'
-import Experiences from './components/Experiences'
+import Header from './components/Header'
+import Accueil from './pages/Accueil'
+import Interet from './pages/Interet'
+import NotFound from './pages/NotFound'
 import { LangContext } from './context/LangContext'
-import { useContext } from 'react'
+
+// À chaque changement de page : défile vers l'ancre (#projets…) si l'URL en a une,
+// sinon remonte en haut de la page.
+function ScrollManager() {
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    if (hash) {
+      const el = document.getElementById(hash.slice(1));
+      if (el) {
+        el.scrollIntoView();
+        return;
+      }
+    }
+    window.scrollTo(0, 0);
+  }, [pathname, hash]);
+
+  return null;
+}
 
 function App() {
 
   const [theme, setTheme] = useState(() => {
     return localStorage.getItem('theme') || 'light'
   })
-  
+
   useEffect (() => {
     if (theme === 'dark') {
-      document.body.classList.add('dark-theme') 
+      document.body.classList.add('dark-theme')
     } else {
       document.body.classList.remove('dark-theme')
     }
     localStorage.setItem('theme', theme)
   }, [theme])
 
-  const { lang }=  useContext(LangContext);
+  const { lang } = useContext(LangContext);
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang])
 
   return (
     <div className="wrap">
+      <ScrollManager />
       <Header theme={theme} setTheme={setTheme} />
       <main>
-        <div className="text-center">
-          <h1>Maxence Beauvais</h1>
-          <p>
-            {lang === 'fr' ? "Étudiant en BUT Informatique à l'IUT de Lens." : "Computer Science student at IUT de Lens."}<br />
-            { lang === 'fr' ? "Je cherche un stage en développement à partir du 12 avril 2027." : "I am looking for an internship in development, starting on April 12, 2027."}
-          </p>
-        </div>
-
-        <About />
-        <Parcours />
-        <Competences />
-        <Experiences />
-        <Projets />
-        <Atouts />
-        <Contact />
-        <br/>
-        <p>{lang === 'fr' ? <>Ce portfolio a été entièrement migré de HTML/CSS/JS natif vers React. <a href="https://github.com/maxence-beauvais/portfolio-legacy" target="_blank" rel="noopener noreferrer">Code sur GitHub</a></> : <>This portfolio has been entirely migrated from native HTML/CSS/JS to React. <a href="https://github.com/maxence-beauvais/portfolio-legacy" target="_blank" rel="noopener noreferrer">Code on GitHub</a></>}</p>
+        <Routes>
+          <Route path="/" element={<Accueil />} />
+          <Route path="/interets/:slug" element={<Interet />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
       </main>
     </div>
   )
