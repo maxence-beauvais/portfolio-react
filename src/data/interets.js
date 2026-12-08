@@ -151,16 +151,43 @@ const interets = [
     icone: "fa-solid fa-music",
     titre: { fr: "Musique", en: "Music" },
     resume: {
-      fr: "La musique m'accompagne au quotidien, y compris quand je code.",
-      en: "Music is part of my daily life, including when I code."
+      fr: "La musique m'accompagne au quotidien : près de 60 000 minutes d'écoute en 2026, avec le rap français en tête.",
+      en: "Music is part of my daily life: almost 60,000 minutes of listening in 2026, with French rap at the top."
     },
     image: "",
     sections: [
       {
-        titre: { fr: "Ce que j'écoute", en: "What I listen to" },
-        texte: {
-          fr: "À compléter : les genres et les artistes que tu écoutes.",
-          en: "To be completed: the genres and artists you listen to."
+        titre: { fr: "Mon année 2026 en musique", en: "My 2026 in music" },
+        // Bloc façon « récap de l'année », d'après mon Spotify Wrapped 2026.
+        // "photo" (facultatif) sur un artiste : chemin dans public/images/interets/artistes/ (affichée en couleurs)
+        wrapped: {
+          annee: 2026,
+          minutes: 59505,
+          topPourcent: 3,
+          auditeursDerriere: { fr: "976 millions", en: "976 million" },
+          genres: ["Rap français", "R&B pop", "Pop-rap", "Dance-pop", "Techno"],
+          genresEn: ["French rap", "R&B pop", "Pop rap", "Dance pop", "Techno"],
+          titres: [
+            { titre: "Call Back", artiste: "Don Toliver" },
+            { titre: "Tuition", artiste: "Don Toliver" },
+            { titre: "FACTS", artiste: "Hamza" },
+            { titre: "CRYPTO", artiste: "La Rvfleuze, Hamza" },
+            { titre: "E85", artiste: "Don Toliver" }
+          ],
+          albums: [
+            { titre: "OCTANE", artiste: "Don Toliver" },
+            { titre: "HARDSTONE PSYCHO", artiste: "Don Toliver" },
+            { titre: "MANIA", artiste: "Hamza" },
+            { titre: "Sincèrement", artiste: "Hamza" },
+            { titre: "HARMONY", artiste: "J9ueve" }
+          ],
+          artistes: [
+            { nom: "Hamza", topFans: "0,001 %", rang: "96", photo: "/images/interets/artistes/hamza.jpg" },
+            { nom: "Don Toliver", topFans: "0,01 %", rang: "7 253", photo: "/images/interets/artistes/don-toliver.jpg" },
+            { nom: "Travis Scott", topFans: "0,5 %", rang: "206 361", photo: "/images/interets/artistes/travis-scott.jpg" },
+            { nom: "Josman", topFans: "0,5 %", rang: "23 221", photo: "/images/interets/artistes/josman.jpg" },
+            { nom: "La Fève", topFans: "0,5 %", rang: "11 346", photo: "/images/interets/artistes/la-feve.jpg" }
+          ]
         }
       },
       {

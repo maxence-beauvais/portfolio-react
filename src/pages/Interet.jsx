@@ -5,6 +5,7 @@ import { LangContext } from '../context/LangContext'
 import usePageMeta from '../hooks/usePageMeta'
 import interets from '../data/interets'
 import NotFound from './NotFound'
+import Wrapped from '../components/Wrapped'
 
 // Carte d'équipe : logo à gauche, texte à droite.
 // Si le logo est introuvable, on affiche les initiales de l'équipe à la place.
@@ -293,6 +294,7 @@ function Interet() {
               <CarteEquipe key={equipe.nom} equipe={equipe} lang={lang} />
             ))}
             {section.joueurs && <CarteJoueurs joueurs={section.joueurs} lang={lang} />}
+            {section.wrapped && <Wrapped donnees={section.wrapped} lang={lang} />}
             {section.jeux && (
               <div className="cartes-jeux">
                 {section.jeux.map((jeu) => (
