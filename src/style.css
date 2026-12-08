@@ -360,3 +360,533 @@ body.dark-theme .equipe {
 body.dark-theme .projet-carte .small {
     color: #bbb;
 }
+/* ===== Pages « Centres d'intérêt » ===== */
+
+/* Les liens ont un texte en dégradé (background-clip: text) :
+   on le désactive pour les liens en forme de bouton. */
+a.filtre-btn {
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    font-weight: normal;
+}
+
+/* Pastille active : fond en dégradé, donc l'icône (elle aussi en dégradé)
+   devient invisible. On la met en blanc, comme le texte. */
+a.filtre-btn.actif i {
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    color: #fff !important;
+}
+
+.interets-nav {
+    margin-top: .5rem;
+}
+
+.retour {
+    font-size: .95rem;
+}
+
+.interet > h1:first-child {
+    margin-top: 0;
+    font-size: 1.6rem;
+}
+
+.interet-resume {
+    font-size: 1.05rem;
+}
+
+.interet-image {
+    display: block;
+    width: 100%;
+    max-height: 360px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin: 1rem 0;
+}
+
+/* ===== Cartes d'équipe (pages Centres d'intérêt) ===== */
+
+.carte-equipe {
+    /* Couleurs par défaut, remplacées par le thème de chaque équipe */
+    --equipe-principale: #96C4D9;
+    --equipe-fond: #1e1e1e;
+    --equipe-texte: #f2f2f2;
+
+    padding: 1.5rem;
+    margin: 1rem 0;
+    border-radius: 16px;
+    background: var(--equipe-fond);
+    color: var(--equipe-texte);
+    border: 1px solid var(--equipe-principale);
+    position: relative;
+    overflow: hidden;
+}
+
+.carte-equipe-haut {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.carte-equipe-logo {
+    flex: 0 0 120px;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 2px solid var(--equipe-principale);
+}
+
+.carte-equipe-logo img {
+    max-width: 90px;
+    max-height: 90px;
+    object-fit: contain;
+}
+
+.carte-equipe-logo span {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--equipe-principale);
+}
+
+.carte-equipe-texte {
+    position: relative;
+}
+
+/* Les h3 n'héritent pas du dégradé des titres du site */
+.carte-equipe-texte h3 {
+    margin: .35rem 0 .5rem;
+    font-size: 1.35rem;
+    color: var(--equipe-principale);
+}
+
+.carte-equipe-texte p {
+    margin: 0;
+    line-height: 1.6;
+}
+
+.carte-equipe-badge {
+    display: inline-block;
+    font-size: .75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    padding: .15rem .6rem;
+    border-radius: 999px;
+    background: var(--equipe-principale);
+    color: var(--equipe-fond);
+}
+
+/* --- Team Vitality : jaune et noir --- */
+.equipe-vitality {
+    --equipe-principale: #FFE600;
+    --equipe-fond: #0d0d0d;
+    --equipe-texte: #f5f5f5;
+    border-width: 0 0 0 6px;
+    box-shadow: 0 10px 30px rgba(255, 230, 0, 0.15);
+}
+
+/* Bandes diagonales jaunes en fond, à droite de la carte */
+.equipe-vitality::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: -40px;
+    width: 220px;
+    height: 100%;
+    background: repeating-linear-gradient(
+        -60deg,
+        rgba(255, 230, 0, 0.07) 0 14px,
+        transparent 14px 28px
+    );
+    pointer-events: none;
+}
+
+.equipe-vitality .carte-equipe-logo {
+    background: #000;
+}
+
+@media (max-width: 560px) {
+    .carte-equipe-haut {
+        flex-direction: column;
+        text-align: center;
+    }
+    .carte-equipe-logo {
+        flex-basis: auto;
+        width: 110px;
+        height: 110px;
+    }
+}
+
+/* --- Bloc « saison » sous l'en-tête de la carte --- */
+.carte-equipe-saison {
+    position: relative;
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.carte-equipe-saison h4 {
+    margin: 0 0 .5rem;
+    font-size: 1.05rem;
+    color: var(--equipe-principale);
+}
+
+.carte-equipe-saison p {
+    margin: 0 0 1rem;
+    line-height: 1.6;
+}
+
+.carte-equipe-titres {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+}
+
+.carte-equipe-titres li {
+    font-size: .8rem;
+    padding: .2rem .65rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--equipe-texte);
+}
+
+.carte-equipe-titres li i {
+    color: var(--equipe-principale);
+    margin-right: .2rem;
+}
+
+/* Les Majors sont mis en avant */
+.carte-equipe-titres li.major {
+    background: var(--equipe-principale);
+    border-color: var(--equipe-principale);
+    color: var(--equipe-fond);
+    font-weight: 700;
+}
+
+.carte-equipe-titres li.major i {
+    color: var(--equipe-fond);
+}
+
+/* --- Onglets photo --- */
+.onglets-photos {
+    position: relative;
+    margin-top: 1.5rem;
+}
+
+.onglets-photos [role="tablist"] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+}
+
+.onglet {
+    font-family: inherit;
+    font-size: .9rem;
+    padding: .45rem 1rem;
+    border-radius: 10px 10px 0 0;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-bottom: none;
+    background: transparent;
+    color: var(--equipe-texte);
+    cursor: pointer;
+}
+
+.onglet i {
+    color: var(--equipe-principale);
+    margin-right: .25rem;
+}
+
+.onglet.actif {
+    background: var(--equipe-principale);
+    border-color: var(--equipe-principale);
+    color: var(--equipe-fond);
+    font-weight: 700;
+}
+
+.onglet.actif i {
+    color: var(--equipe-fond);
+}
+
+.onglet:focus-visible {
+    outline: 2px solid var(--equipe-principale);
+    outline-offset: 2px;
+}
+
+.onglet-panneau {
+    margin: 0;
+    border: 2px solid var(--equipe-principale);
+    border-radius: 0 12px 12px 12px;
+    overflow: hidden;
+    background: #000;
+}
+
+.onglet-panneau img {
+    display: block;
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+}
+
+.onglet-panneau figcaption {
+    font-size: .75rem;
+    padding: .35rem .75rem;
+    color: rgba(255, 255, 255, 0.7);
+    text-align: right;
+}
+
+.photo-a-venir {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    height: 220px;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: .95rem;
+}
+
+.photo-a-venir i {
+    font-size: 2rem;
+    color: var(--equipe-principale);
+}
+
+/* Les icônes du site ont un dégradé rose/bleu (color: transparent !important) :
+   dans les cartes d'équipe, elles prennent la couleur de leur contexte. */
+.carte-equipe .fa-solid,
+.carte-equipe .fa-regular {
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    color: inherit !important;
+}
+
+.carte-equipe .carte-equipe-titres li i,
+.carte-equipe .onglet i,
+.carte-equipe .photo-a-venir i { color: var(--equipe-principale) !important; }
+
+.carte-equipe .carte-equipe-titres li.major i,
+.carte-equipe .onglet.actif i { color: var(--equipe-fond) !important; }
+
+/* ===== Cartes de jeu (page Jeux vidéo) ===== */
+
+.cartes-jeux {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin: 1rem 0;
+}
+
+.carte-jeu {
+    /* Couleurs par défaut, remplacées par le thème de chaque jeu */
+    --jeu-principale: #96C4D9;
+    --jeu-fond: #1e1e1e;
+    --jeu-texte: #f2f2f2;
+
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--jeu-fond);
+    color: var(--jeu-texte);
+    border: 1px solid var(--jeu-principale);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    transition: transform .2s, box-shadow .2s;
+}
+
+.carte-jeu:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.carte-jeu-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+    border-bottom: 3px solid var(--jeu-principale);
+}
+
+.carte-jeu-corps {
+    padding: 1rem 1.25rem 1.25rem;
+}
+
+.carte-jeu-corps h3 {
+    margin: .4rem 0 .5rem;
+    font-size: 1.2rem;
+    color: var(--jeu-principale);
+}
+
+.carte-jeu-corps p {
+    margin: 0;
+    font-size: .95rem;
+    line-height: 1.6;
+}
+
+.carte-jeu-tag {
+    display: inline-block;
+    font-size: .72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    padding: .15rem .6rem;
+    border-radius: 999px;
+    background: var(--jeu-principale);
+    color: var(--jeu-fond);
+}
+
+/* --- Counter-Strike 2 : orange sur gris anthracite --- */
+.jeu-cs2 {
+    --jeu-principale: #F2A33A;
+    --jeu-fond: #14181d;
+    --jeu-texte: #e9eef5;
+}
+
+/* --- Rocket League : bleu et orange --- */
+.jeu-rocket-league {
+    --jeu-principale: #4DA3FF;
+    --jeu-fond: #0d1a33;
+    --jeu-texte: #eef3ff;
+}
+
+.jeu-rocket-league .carte-jeu-image {
+    border-bottom-color: #FF8A2A;
+}
+
+.jeu-rocket-league .carte-jeu-tag {
+    background: linear-gradient(90deg, #4DA3FF, #FF8A2A);
+    color: #fff;
+}
+
+@media (max-width: 560px) {
+    .cartes-jeux {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===== Carte joueurs (sous la carte d'équipe, mêmes couleurs) ===== */
+
+.carte-joueurs-titre {
+    position: relative;
+    margin: .5rem 0 1rem;
+    font-size: 1.25rem;
+    color: var(--equipe-principale);
+}
+
+.carte-joueurs-choix {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    margin-bottom: 1.25rem;
+}
+
+.joueur-btn {
+    font-family: inherit;
+    font-size: .9rem;
+    font-weight: 600;
+    padding: .3rem .9rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: transparent;
+    color: var(--equipe-texte);
+    cursor: pointer;
+    transition: border-color .2s, transform .2s;
+}
+
+.joueur-btn:hover {
+    border-color: var(--equipe-principale);
+    transform: translateY(-1px);
+}
+
+.joueur-btn.actif {
+    background: var(--equipe-principale);
+    border-color: var(--equipe-principale);
+    color: var(--equipe-fond);
+}
+
+.joueur-btn:focus-visible {
+    outline: 2px solid var(--equipe-principale);
+    outline-offset: 2px;
+}
+
+.fiche-joueur {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.25rem;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.fiche-joueur-texte h4 {
+    margin: 0 0 .6rem;
+    font-size: 1.3rem;
+    line-height: 1.3;
+    color: var(--equipe-texte);
+}
+
+.fiche-joueur-pseudo {
+    color: var(--equipe-principale);
+}
+
+.fiche-joueur-role {
+    display: inline-block;
+    font-size: .85rem;
+    font-weight: 700;
+    padding: .2rem .7rem;
+    border-radius: 6px;
+    border: 1px solid var(--equipe-principale);
+    color: var(--equipe-principale);
+}
+
+.fiche-joueur-photo {
+    flex: 0 0 150px;
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #000;
+    border: 2px solid var(--equipe-principale);
+}
+
+.fiche-joueur-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+}
+
+.carte-equipe .fiche-joueur-photo i {
+    font-size: 3.5rem;
+    margin: 0;
+    color: var(--equipe-principale) !important;
+    opacity: .6;
+}
+
+@media (max-width: 560px) {
+    .fiche-joueur {
+        flex-direction: column-reverse;
+        text-align: center;
+    }
+}
+
+.fiche-joueur-description {
+    margin: .9rem 0 0;
+    font-size: .95rem;
+    line-height: 1.6;
+    color: var(--equipe-texte);
+    opacity: .9;
+}

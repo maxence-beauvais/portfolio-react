@@ -1,0 +1,250 @@
+// Contenu des pages « Centres d'intérêt ».
+// Textes provisoires : remplace-les par ton contenu perso.
+// - slug    : partie de l'URL (/interets/<slug>), ne pas mettre d'accents ni d'espaces
+// - icone   : classe FontAwesome (https://fontawesome.com/icons)
+// - image   : facultatif, chemin depuis public/ (ex. "/images/interets/esport.jpg")
+// - sections: autant de blocs { titre, texte } que tu veux
+
+const interets = [
+  {
+    slug: "esport",
+    icone: "fa-solid fa-trophy",
+    titre: { fr: "E-sport", en: "E-sports" },
+    resume: {
+      fr: "L'e-sport, une passion que je suis de près : compétitions, équipes et joueurs.",
+      en: "E-sports, a passion I follow closely: competitions, teams and players."
+    },
+    image: "",
+    sections: [
+      {
+        titre: { fr: "Ce qui me plaît", en: "What I like about it" },
+        texte: {
+          fr: "Ce que j'adore dans l'e-sport, c'est apprendre de nouvelles stratégies et découvrir de nouvelles manières de jouer. Regarder les meilleurs joueurs change ma façon de voir le jeu : on comprend mieux leurs choix, leur lecture de la partie, et on y trouve toujours quelque chose à appliquer soi-même.",
+          en: "What I love about e-sports is learning new strategies and discovering new ways to play. Watching the best players changes the way I see the game: you better understand their choices and how they read the match, and there is always something to apply yourself."
+        }
+      },
+      {
+        titre: { fr: "Équipes et joueurs que je suis", en: "Teams and players I follow" },
+        // Cartes d'équipe : logo à gauche, texte à droite.
+        // "theme" ajoute la classe CSS equipe-<theme> (couleurs du club, dans style.css).
+        equipes: [
+          {
+            nom: "Team Vitality",
+            logo: "/images/interets/vitality.png",
+            theme: "vitality",
+            badge: { fr: "Mon équipe préférée", en: "My favourite team" },
+            texte: {
+              fr: "La première fois que j'ai regardé de l'e-sport, j'ai été impressionné par les performances d'une structure française au plus haut niveau. Les valeurs du club, ne jamais abandonner, me donnent envie de me donner à fond, dans le jeu comme dans mes études.",
+              en: "The first time I watched e-sports, I was impressed by the performance of a French organisation at the highest level. The club's values, never giving up, make me want to give my all, in games as well as in my studies."
+            },
+            // Bloc « saison » affiché sous le texte. "major: true" met le titre en avant.
+            saison: {
+              titre: { fr: "2025 : une saison historique sur Counter-Strike 2", en: "2025: a historic Counter-Strike 2 season" },
+              texte: {
+                fr: "En 2025, Vitality a remporté les deux Majors de l'année, Austin puis Budapest, une première depuis 2019. Avec 9 titres internationaux, une série de 30 matchs sans défaite et l'ESL Grand Slam, l'équipe a signé l'une des plus grandes saisons de l'histoire de CS.",
+                en: "In 2025, Vitality won both Majors of the year, Austin and then Budapest, a first since 2019. With 9 international titles, a 30-match winning streak and the ESL Grand Slam, the team delivered one of the greatest seasons in CS history."
+              },
+              titres: [
+                { nom: "IEM Katowice" },
+                { nom: "ESL Pro League S21" },
+                { nom: "BLAST Open Lisbon" },
+                { nom: "IEM Melbourne" },
+                { nom: "IEM Dallas" },
+                { nom: "BLAST Rivals S1" },
+                { nom: "BLAST.tv Austin Major", major: true },
+                { nom: "ESL Pro League S22" },
+                { nom: "StarLadder Budapest Major", major: true }
+              ]
+            },
+            // Onglets photo en bas de la carte. Mets les fichiers dans public/images/interets/
+            photos: [
+              {
+                onglet: "Austin Major 2025",
+                src: "/images/interets/vitality-austin-major.jpg",
+                alt: {
+                  fr: "Team Vitality soulève le trophée du BLAST.tv Austin Major 2025",
+                  en: "Team Vitality lifting the BLAST.tv Austin Major 2025 trophy"
+                },
+                credit: "HLTV"
+              },
+              {
+                onglet: "Budapest Major 2025",
+                src: "/images/interets/vitality-budapest-major.jpg",
+                alt: {
+                  fr: "Team Vitality soulève le trophée du StarLadder Budapest Major 2025",
+                  en: "Team Vitality lifting the StarLadder Budapest Major 2025 trophy"
+                },
+                credit: "HLTV"
+              }
+            ]
+          }
+        ],
+        // Carte joueurs, affichée sous la carte d'équipe, dans les mêmes couleurs ("theme").
+        // Photos : public/images/interets/joueurs/<pseudo en minuscules>.avif (jpg/png marchent aussi). Sans photo, une silhouette s'affiche.
+        joueurs: {
+          theme: "vitality",
+          badge: { fr: "Les joueurs que je suis", en: "The players I follow" },
+          titre: "Team Vitality · Counter-Strike 2",
+          liste: [
+            {
+              prenom: "Dan",
+              pseudo: "apEX",
+              nom: "Madesclaire",
+              role: { fr: "Capitaine et stratège (IGL)", en: "In-game leader (IGL)" },
+              photo: "/images/interets/joueurs/apex.avif",
+              description: {
+                fr: "C'est lui qui dirige l'équipe pendant la partie : il choisit les stratégies, annonce les décisions à chaque round et s'adapte à l'adversaire. Vétéran de la scène, il apporte aussi son expérience et un style de jeu agressif qui donne le rythme à Vitality.",
+                en: "He leads the team during the match: he chooses the strategies, calls the decisions every round and adapts to the opponent. A veteran of the scene, he also brings his experience and an aggressive style that sets Vitality's pace."
+              }
+            },
+            {
+              prenom: "Mathieu",
+              pseudo: "ZywOo",
+              nom: "Herbaut",
+              role: { fr: "AWPer (sniper)", en: "AWPer (sniper)" },
+              photo: "/images/interets/joueurs/zywoo.avif",
+              description: {
+                fr: "Il joue avec l'AWP, le fusil de précision, capable d'éliminer un adversaire en un seul tir. Considéré comme l'un des meilleurs joueurs du monde, il tient les positions clés et fait souvent basculer les rounds décisifs. Il a été élu MVP des deux Majors de 2025.",
+                en: 'He plays the AWP, the sniper rifle that can take out an opponent in a single shot. Considered one of the best players in the world, he holds key positions and often swings the decisive rounds. He was named MVP of both 2025 Majors.'
+              }
+            },
+            {
+              prenom: "Robin",
+              pseudo: "ropz",
+              nom: "Kool",
+              role: { fr: "Rifler (lurker)", en: "Rifler (lurker)" },
+              photo: "/images/interets/joueurs/ropz.avif",
+              description: {
+                fr: "Le lurker joue souvent seul, à l'écart du reste de l'équipe, pour surprendre l'adversaire par derrière ou couper ses rotations. Très calme et précis, il est particulièrement fort dans les fins de rounds, quand il faut gagner des duels en infériorité numérique.",
+                en: 'The lurker often plays alone, away from the rest of the team, to catch opponents from behind or cut off their rotations. Calm and precise, he is especially strong at the end of rounds, when duels have to be won while outnumbered.'
+              }
+            },
+            {
+              prenom: "Shahar",
+              pseudo: "flameZ",
+              nom: "Shushan",
+              role: { fr: "Entry fragger", en: "Entry fragger" },
+              photo: "/images/interets/joueurs/flamez.avif",
+              description: {
+                fr: "L'entry fragger est le premier à entrer sur un site : son rôle est de prendre le premier duel pour ouvrir le passage à ses coéquipiers. C'est un rôle risqué, qui demande beaucoup d'agressivité et de bons réflexes.",
+                en: 'The entry fragger is the first to step onto a site: his job is to take the first duel and open the way for his teammates. It is a risky role that demands a lot of aggression and sharp reflexes.'
+              }
+            },
+            {
+              prenom: "William",
+              pseudo: "mezii",
+              nom: "Merriman",
+              role: { fr: "Rifler (support)", en: "Rifler (support)" },
+              photo: "/images/interets/joueurs/mezii.avif",
+              description: {
+                fr: "Le joueur de soutien met l'équipe dans les meilleures conditions : il lance les grenades (fumigènes, flashs, molotovs), aide ses coéquipiers à entrer sur les sites et s'adapte aux besoins de chaque round. Un rôle moins visible, mais indispensable.",
+                en: 'The support player puts the team in the best position: he throws the utility (smokes, flashes, molotovs), helps his teammates take sites and adapts to what each round needs. A less visible role, but an essential one.'
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    slug: "musique",
+    icone: "fa-solid fa-music",
+    titre: { fr: "Musique", en: "Music" },
+    resume: {
+      fr: "La musique m'accompagne au quotidien, y compris quand je code.",
+      en: "Music is part of my daily life, including when I code."
+    },
+    image: "",
+    sections: [
+      {
+        titre: { fr: "Ce que j'écoute", en: "What I listen to" },
+        texte: {
+          fr: "À compléter : les genres et les artistes que tu écoutes.",
+          en: "To be completed: the genres and artists you listen to."
+        }
+      },
+      {
+        titre: { fr: "Concerts et découvertes", en: "Concerts and discoveries" },
+        texte: {
+          fr: "À compléter : concerts, festivals, instrument pratiqué…",
+          en: "To be completed: concerts, festivals, instrument played…"
+        }
+      }
+    ]
+  },
+  {
+    slug: "jeux-video",
+    icone: "fa-solid fa-gamepad",
+    titre: { fr: "Jeux vidéo", en: "Video games" },
+    resume: {
+      fr: "Les jeux vidéo, un loisir qui a aussi nourri ma curiosité pour l'informatique.",
+      en: "Video games, a hobby that also fuelled my curiosity for computer science."
+    },
+    image: "",
+    sections: [
+      {
+        titre: { fr: "Mes jeux préférés", en: "My favourite games" },
+        // Cartes de jeu : image en haut, texte en dessous.
+        // "theme" ajoute la classe CSS jeu-<theme> (couleurs, dans style.css).
+        // Images : fichiers dans public/images/interets/ (format paysage, environ 2:1)
+        jeux: [
+          {
+            nom: "Counter-Strike 2",
+            theme: "cs2",
+            image: "/images/interets/jeu-cs2.jpg",
+            tag: { fr: "Tactique", en: "Tactics" },
+            texte: {
+              fr: "Ce qui me plaît dans Counter-Strike 2, c'est l'aspect tactique : chaque round se prépare, entre placements, utilisation des grenades et communication avec l'équipe. Une bonne stratégie peut faire la différence face à des adversaires plus forts individuellement.",
+              en: "What I like about Counter-Strike 2 is the tactical side: every round is planned, between positioning, grenade usage and communication with the team. A good strategy can make the difference against individually stronger opponents."
+            }
+          },
+          {
+            nom: "Rocket League",
+            theme: "rocket-league",
+            image: "/images/interets/jeu-rocket-league.jpg",
+            tag: { fr: "Mécanique", en: "Mechanics" },
+            texte: {
+              fr: "Dans Rocket League, c'est l'aspect mécanique qui m'attire : contrôle de la voiture, aerials, maîtrise du ballon. Chaque technique demande des heures d'entraînement, et réussir enfin un geste qu'on travaille depuis longtemps est une vraie satisfaction.",
+              en: "In Rocket League, it is the mechanical side that draws me in: car control, aerials, ball control. Every technique takes hours of practice, and finally landing a move you have been working on for a long time is really satisfying."
+            }
+          }
+        ]
+      },
+      {
+        titre: { fr: "Le lien avec l'informatique", en: "The link with computer science" },
+        texte: {
+          fr: "À compléter : ce que les jeux vidéo t'ont apporté ou donné envie d'apprendre.",
+          en: "To be completed: what video games brought you or made you want to learn."
+        }
+      }
+    ]
+  },
+  {
+    slug: "voyage",
+    icone: "fa-solid fa-plane",
+    titre: { fr: "Voyage", en: "Travel" },
+    resume: {
+      fr: "Voyager pour découvrir d'autres cultures, d'autres langues et d'autres paysages.",
+      en: "Travelling to discover other cultures, languages and landscapes."
+    },
+    image: "",
+    sections: [
+      {
+        titre: { fr: "Où je suis allé", en: "Where I have been" },
+        texte: {
+          fr: "À compléter : les pays ou villes que tu as visités.",
+          en: "To be completed: the countries or cities you have visited."
+        }
+      },
+      {
+        titre: { fr: "Mes prochaines destinations", en: "My next destinations" },
+        texte: {
+          fr: "À compléter : les endroits que tu aimerais découvrir.",
+          en: "To be completed: the places you would like to discover."
+        }
+      }
+    ]
+  }
+];
+
+export default interets;
