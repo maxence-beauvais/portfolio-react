@@ -376,10 +376,20 @@ function CartePays({ pays, lang }) {
             {pays.theme && <Drapeau pays={pays.theme} nom={lang === 'fr' ? `Drapeau : ${pays.nom.fr}` : `Flag: ${pays.nom.en}`} />}
             {pays.nom[lang]}
           </h3>
-          {pays.annee && <span className="carte-pays-annee">{pays.annee}</span>}
+          {pays.annee && <span className="carte-pays-annee">{typeof pays.annee === 'string' ? pays.annee : pays.annee[lang]}</span>}
         </div>
         {pays.sousTitre && <p className="carte-pays-sous-titre">{pays.sousTitre[lang]}</p>}
         <p>{pays.texte[lang]}</p>
+        {pays.villes && pays.villes.length > 0 && (
+          <ul className="pays-villes" aria-label={lang === 'fr' ? 'Villes visitées' : 'Cities visited'}>
+            {pays.villes.map((ville) => (
+              <li key={ville.fr}>
+                <i className="fa-solid fa-location-dot" aria-hidden="true"></i>
+                {ville[lang]}
+              </li>
+            ))}
+          </ul>
+        )}
         {pays.photos && pays.photos.length > 0 && (
           <div className="pays-photos">
             {pays.photos.map((photo) => (
@@ -397,8 +407,9 @@ CartePays.propTypes = {
     nom: PropTypes.object.isRequired,
     sousTitre: PropTypes.object,
     theme: PropTypes.string,
-    annee: PropTypes.string,
+    annee: PropTypes.oneOfType([PropTypes.string, PropTypes.object]),
     texte: PropTypes.object.isRequired,
+    villes: PropTypes.array,
     photos: PropTypes.array
   }).isRequired,
   lang: PropTypes.string.isRequired

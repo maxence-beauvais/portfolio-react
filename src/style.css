@@ -1276,6 +1276,31 @@ body.dark-theme .wr-source {
     line-height: 1.6;
 }
 
+.pays-villes {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin: .9rem 0 0;
+    padding: 0;
+}
+
+.pays-villes li {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .25rem .75rem;
+    border-radius: 999px;
+    font-size: .85rem;
+    border: 1px solid color-mix(in srgb, var(--pays-accent) 55%, transparent);
+    background: color-mix(in srgb, var(--pays-accent) 12%, transparent);
+}
+
+.pays-villes i {
+    color: var(--pays-accent);
+    font-size: .75rem;
+}
+
 .pays-photos {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
