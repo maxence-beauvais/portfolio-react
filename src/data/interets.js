@@ -256,6 +256,9 @@ const interets = [
         //            avec ces noms (jpg, format paysage). Tant qu'une photo manque,
         //            un cadre « Photo à venir » s'affiche à sa place.
         //            Tu peux ajouter ou retirer des lignes pour avoir plus ou moins de photos.
+        //            Pour une vidéo, mets "video" à la place de "src" (fichier .mp4) :
+        //            elle tourne en boucle, sans son, comme les clips des jeux.
+        // - lieu   : facultatif, affiché en légende sous la photo/vidéo.
         pays: [
           {
             nom: { fr: "Islande", en: "Iceland" },
@@ -266,9 +269,9 @@ const interets = [
               en: "To be completed: what you visited and what stood out to you."
             },
             photos: [
-              { src: "/images/voyage/islande/photo-1.jpg", alt: { fr: "Islande, photo 1", en: "Iceland, photo 1" } },
-              { src: "/images/voyage/islande/photo-2.jpg", alt: { fr: "Islande, photo 2", en: "Iceland, photo 2" } },
-              { src: "/images/voyage/islande/photo-3.jpg", alt: { fr: "Islande, photo 3", en: "Iceland, photo 3" } }
+              { src: "/images/voyage/islande/photo-1.jpg", lieu: { fr: "Seljalandsfoss", en: "Seljalandsfoss" }, alt: { fr: "La cascade de Seljalandsfoss sous la neige", en: "Seljalandsfoss waterfall in the snow" } },
+              { src: "/images/voyage/islande/photo-2.jpg", lieu: { fr: "Aurores boréales", en: "Northern lights" }, alt: { fr: "Aurore boréale au-dessus de la mer, la nuit", en: "Northern lights over the sea at night" } },
+              { src: "/images/voyage/islande/photo-3.jpg", lieu: { fr: "Skógafoss", en: "Skógafoss" }, alt: { fr: "La cascade de Skógafoss avec un arc-en-ciel", en: "Skógafoss waterfall with a rainbow" } }
             ]
           },
           {
@@ -280,9 +283,9 @@ const interets = [
               en: "To be completed: what you visited and what stood out to you."
             },
             photos: [
-              { src: "/images/voyage/portugal/photo-1.jpg", alt: { fr: "Portugal, photo 1", en: "Portugal, photo 1" } },
-              { src: "/images/voyage/portugal/photo-2.jpg", alt: { fr: "Portugal, photo 2", en: "Portugal, photo 2" } },
-              { src: "/images/voyage/portugal/photo-3.jpg", alt: { fr: "Portugal, photo 3", en: "Portugal, photo 3" } }
+              { video: "/images/voyage/portugal/video-1.mp4", lieu: { fr: "Nazaré", en: "Nazaré" }, alt: { fr: "Vue sur la plage de Nazaré depuis les hauteurs du Sítio", en: "View over Nazaré beach from the Sítio hilltop" } },
+              { src: "/images/voyage/portugal/photo-2.jpg", lieu: { fr: "Palais de Pena, Sintra", en: "Pena Palace, Sintra" }, alt: { fr: "Le palais de Pena à Sintra, ses tours jaunes et rouges", en: "Pena Palace in Sintra, with its yellow and red towers" } },
+              { src: "/images/voyage/portugal/photo-3.jpg", lieu: { fr: "Praia da Luz, Algarve", en: "Praia da Luz, Algarve" }, alt: { fr: "La baie de Praia da Luz et ses falaises, en Algarve", en: "The bay of Praia da Luz and its cliffs, in the Algarve" } }
             ]
           },
           {
@@ -295,9 +298,9 @@ const interets = [
               en: "To be completed: what you visited and what stood out to you."
             },
             photos: [
-              { src: "/images/voyage/tenerife/photo-1.jpg", alt: { fr: "Tenerife, photo 1", en: "Tenerife, photo 1" } },
-              { src: "/images/voyage/tenerife/photo-2.jpg", alt: { fr: "Tenerife, photo 2", en: "Tenerife, photo 2" } },
-              { src: "/images/voyage/tenerife/photo-3.jpg", alt: { fr: "Tenerife, photo 3", en: "Tenerife, photo 3" } }
+              { src: "/images/voyage/tenerife/photo-1.jpg", lieu: { fr: "Parc García Sanabria, Santa Cruz", en: "García Sanabria Park, Santa Cruz" }, alt: { fr: "Palmiers et fontaine du parc García Sanabria à Santa Cruz de Tenerife", en: "Palm trees and fountain in García Sanabria Park, Santa Cruz de Tenerife" } },
+              { src: "/images/voyage/tenerife/photo-2.jpg", lieu: { fr: "Sommet du Teide", en: "Summit of Mount Teide" }, alt: { fr: "Au sommet du Teide, avec La Gomera et La Palma à l'horizon", en: "At the summit of Mount Teide, with La Gomera and La Palma on the horizon" } },
+              { src: "/images/voyage/tenerife/photo-3.jpg", lieu: { fr: "Playa de Las Teresitas", en: "Las Teresitas beach" }, alt: { fr: "La plage de Las Teresitas et sa montagne, près de Santa Cruz", en: "Las Teresitas beach and its mountain, near Santa Cruz" } }
             ]
           }
         ]

@@ -1285,13 +1285,30 @@ body.dark-theme .wr-source {
 
 .pays-photo {
     margin: 0;
+}
+
+.pays-photo-cadre {
     aspect-ratio: 4 / 3;
     border-radius: 10px;
     overflow: hidden;
     background: #0d0f13;
 }
 
-.pays-photo img {
+.pays-photo-lieu {
+    display: flex;
+    align-items: center;
+    gap: .35rem;
+    margin-top: .4rem;
+    font-size: .8rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.pays-photo-lieu i {
+    font-size: .75rem;
+}
+
+.pays-photo img,
+.pays-photo video {
     display: block;
     width: 100%;
     height: 100%;
@@ -1299,7 +1316,8 @@ body.dark-theme .wr-source {
     transition: transform .3s;
 }
 
-.pays-photo:hover img {
+.pays-photo:hover img,
+.pays-photo:hover video {
     transform: scale(1.04);
 }
 

@@ -307,21 +307,50 @@ CarteJeu.propTypes = {
   lang: PropTypes.string.isRequired
 };
 
-// Une photo de voyage, remplacée par un cadre « Photo à venir » si le fichier
-// n'existe pas encore. En dev, le cadre indique le chemin où mettre la photo.
+// Une photo (ou vidéo) de voyage, remplacée par un cadre « Photo à venir » si le
+// fichier n'existe pas encore. En dev, le cadre indique le chemin où mettre le fichier.
+// Une vidéo tourne en boucle, sans son, comme les clips des jeux.
 function PhotoVoyage({ photo, lang }) {
   const [ok, setOk] = useState(true);
+  const chemin = photo.video || photo.src;
+
+  let media;
+  if (!ok) {
+    media = (
+      <div className="pays-photo-vide">
+        <i className="fa-solid fa-camera" aria-hidden="true"></i>
+        <span>{lang === 'fr' ? "Photo à venir" : "Photo coming soon"}</span>
+        {import.meta.env.DEV && <code>public{chemin}</code>}
+      </div>
+    );
+  } else if (photo.video) {
+    // Si l'utilisateur a demandé de réduire les animations, pas de lecture auto : il garde les contrôles.
+    const reduire = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    media = (
+      <video
+        src={photo.video}
+        autoPlay={!reduire}
+        loop
+        muted
+        controls={reduire}
+        playsInline
+        preload="metadata"
+        aria-label={photo.alt[lang]}
+        onError={() => setOk(false)}
+      />
+    );
+  } else {
+    media = <img src={photo.src} alt={photo.alt[lang]} loading="lazy" onError={() => setOk(false)} />;
+  }
 
   return (
     <figure className="pays-photo">
-      {ok ? (
-        <img src={photo.src} alt={photo.alt[lang]} loading="lazy" onError={() => setOk(false)} />
-      ) : (
-        <div className="pays-photo-vide">
-          <i className="fa-solid fa-camera" aria-hidden="true"></i>
-          <span>{lang === 'fr' ? "Photo à venir" : "Photo coming soon"}</span>
-          {import.meta.env.DEV && <code>public{photo.src}</code>}
-        </div>
+      <div className="pays-photo-cadre">{media}</div>
+      {photo.lieu && (
+        <figcaption className="pays-photo-lieu">
+          <i className="fa-solid fa-location-dot" aria-hidden="true"></i>
+          {photo.lieu[lang]}
+        </figcaption>
       )}
     </figure>
   )
@@ -329,7 +358,9 @@ function PhotoVoyage({ photo, lang }) {
 
 PhotoVoyage.propTypes = {
   photo: PropTypes.shape({
-    src: PropTypes.string.isRequired,
+    src: PropTypes.string,
+    video: PropTypes.string,
+    lieu: PropTypes.object,
     alt: PropTypes.object.isRequired
   }).isRequired,
   lang: PropTypes.string.isRequired
@@ -352,7 +383,7 @@ function CartePays({ pays, lang }) {
         {pays.photos && pays.photos.length > 0 && (
           <div className="pays-photos">
             {pays.photos.map((photo) => (
-              <PhotoVoyage key={photo.src} photo={photo} lang={lang} />
+              <PhotoVoyage key={photo.video || photo.src}photo={photo} lang={lang} />
             ))}
           </div>
         )}
