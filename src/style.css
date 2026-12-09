@@ -360,3 +360,1037 @@ body.dark-theme .equipe {
 body.dark-theme .projet-carte .small {
     color: #bbb;
 }
+/* ===== Pages « Centres d'intérêt » ===== */
+
+/* Les liens ont un texte en dégradé (background-clip: text) :
+   on le désactive pour les liens en forme de bouton. */
+a.filtre-btn {
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    font-weight: normal;
+}
+
+/* Pastille active : fond en dégradé, donc l'icône (elle aussi en dégradé)
+   devient invisible. On la met en blanc, comme le texte. */
+a.filtre-btn.actif i {
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    color: #fff !important;
+}
+
+.interets-nav {
+    margin-top: .5rem;
+}
+
+.retour {
+    font-size: .95rem;
+}
+
+.interet > h1:first-child {
+    margin-top: 0;
+    font-size: 1.6rem;
+}
+
+.interet-resume {
+    font-size: 1.05rem;
+}
+
+.interet-image {
+    display: block;
+    width: 100%;
+    max-height: 360px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin: 1rem 0;
+}
+
+/* ===== Cartes d'équipe (pages Centres d'intérêt) ===== */
+
+.carte-equipe {
+    /* Couleurs par défaut, remplacées par le thème de chaque équipe */
+    --equipe-principale: #96C4D9;
+    --equipe-fond: #1e1e1e;
+    --equipe-texte: #f2f2f2;
+
+    padding: 1.5rem;
+    margin: 1rem 0;
+    border-radius: 16px;
+    background: var(--equipe-fond);
+    color: var(--equipe-texte);
+    border: 1px solid var(--equipe-principale);
+    position: relative;
+    overflow: hidden;
+}
+
+.carte-equipe-haut {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.carte-equipe-logo {
+    flex: 0 0 120px;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 2px solid var(--equipe-principale);
+}
+
+.carte-equipe-logo img {
+    max-width: 90px;
+    max-height: 90px;
+    object-fit: contain;
+}
+
+.carte-equipe-logo span {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--equipe-principale);
+}
+
+.carte-equipe-texte {
+    position: relative;
+}
+
+/* Les h3 n'héritent pas du dégradé des titres du site */
+.carte-equipe-texte h3 {
+    margin: .35rem 0 .5rem;
+    font-size: 1.35rem;
+    color: var(--equipe-principale);
+}
+
+.carte-equipe-texte p {
+    margin: 0;
+    line-height: 1.6;
+}
+
+.carte-equipe-badge {
+    display: inline-block;
+    font-size: .75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    padding: .15rem .6rem;
+    border-radius: 999px;
+    background: var(--equipe-principale);
+    color: var(--equipe-fond);
+}
+
+/* --- Team Vitality : jaune et noir --- */
+.equipe-vitality {
+    --equipe-principale: #FFE600;
+    --equipe-fond: #0d0d0d;
+    --equipe-texte: #f5f5f5;
+    border-width: 0 0 0 6px;
+    box-shadow: 0 10px 30px rgba(255, 230, 0, 0.15);
+}
+
+/* Bandes diagonales jaunes en fond, à droite de la carte */
+.equipe-vitality::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: -40px;
+    width: 220px;
+    height: 100%;
+    background: repeating-linear-gradient(
+        -60deg,
+        rgba(255, 230, 0, 0.07) 0 14px,
+        transparent 14px 28px
+    );
+    pointer-events: none;
+}
+
+.equipe-vitality .carte-equipe-logo {
+    background: #000;
+}
+
+@media (max-width: 560px) {
+    .carte-equipe-haut {
+        flex-direction: column;
+        text-align: center;
+    }
+    .carte-equipe-logo {
+        flex-basis: auto;
+        width: 110px;
+        height: 110px;
+    }
+}
+
+/* --- Bloc « saison » sous l'en-tête de la carte --- */
+.carte-equipe-saison {
+    position: relative;
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.carte-equipe-saison h4 {
+    margin: 0 0 .5rem;
+    font-size: 1.05rem;
+    color: var(--equipe-principale);
+}
+
+.carte-equipe-saison p {
+    margin: 0 0 1rem;
+    line-height: 1.6;
+}
+
+.carte-equipe-titres {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+}
+
+.carte-equipe-titres li {
+    font-size: .8rem;
+    padding: .2rem .65rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--equipe-texte);
+}
+
+.carte-equipe-titres li i {
+    color: var(--equipe-principale);
+    margin-right: .2rem;
+}
+
+/* Les Majors sont mis en avant */
+.carte-equipe-titres li.major {
+    background: var(--equipe-principale);
+    border-color: var(--equipe-principale);
+    color: var(--equipe-fond);
+    font-weight: 700;
+}
+
+.carte-equipe-titres li.major i {
+    color: var(--equipe-fond);
+}
+
+/* --- Onglets photo --- */
+.onglets-photos {
+    position: relative;
+    margin-top: 1.5rem;
+}
+
+.onglets-photos [role="tablist"] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+}
+
+.onglet {
+    font-family: inherit;
+    font-size: .9rem;
+    padding: .45rem 1rem;
+    border-radius: 10px 10px 0 0;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-bottom: none;
+    background: transparent;
+    color: var(--equipe-texte);
+    cursor: pointer;
+}
+
+.onglet i {
+    color: var(--equipe-principale);
+    margin-right: .25rem;
+}
+
+.onglet.actif {
+    background: var(--equipe-principale);
+    border-color: var(--equipe-principale);
+    color: var(--equipe-fond);
+    font-weight: 700;
+}
+
+.onglet.actif i {
+    color: var(--equipe-fond);
+}
+
+.onglet:focus-visible {
+    outline: 2px solid var(--equipe-principale);
+    outline-offset: 2px;
+}
+
+.onglet-panneau {
+    margin: 0;
+    border: 2px solid var(--equipe-principale);
+    border-radius: 0 12px 12px 12px;
+    overflow: hidden;
+    background: #000;
+}
+
+.onglet-panneau img {
+    display: block;
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+}
+
+.onglet-panneau figcaption {
+    font-size: .75rem;
+    padding: .35rem .75rem;
+    color: rgba(255, 255, 255, 0.7);
+    text-align: right;
+}
+
+.photo-a-venir {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    height: 220px;
+    padding: 1rem;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: .95rem;
+    background: radial-gradient(circle at center, color-mix(in srgb, var(--equipe-principale) 22%, transparent), transparent 70%);
+}
+
+.photo-a-venir strong {
+    font-size: 1.15rem;
+    color: #fff;
+}
+
+.photo-a-venir i {
+    font-size: 2rem;
+    color: var(--equipe-principale);
+}
+
+/* Les icônes du site ont un dégradé rose/bleu (color: transparent !important) :
+   dans les cartes d'équipe, elles prennent la couleur de leur contexte. */
+.carte-equipe .fa-solid,
+.carte-equipe .fa-regular {
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    color: inherit !important;
+}
+
+.carte-equipe .carte-equipe-titres li i,
+.carte-equipe .onglet i,
+.carte-equipe .photo-a-venir i { color: var(--equipe-principale) !important; }
+
+.carte-equipe .carte-equipe-titres li.major i,
+.carte-equipe .onglet.actif i { color: var(--equipe-fond) !important; }
+
+/* ===== Cartes de jeu (page Jeux vidéo) ===== */
+
+.cartes-jeux {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin: 1rem 0;
+}
+
+.carte-jeu {
+    /* Couleurs par défaut, remplacées par le thème de chaque jeu */
+    --jeu-principale: #96C4D9;
+    --jeu-fond: #1e1e1e;
+    --jeu-texte: #f2f2f2;
+
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--jeu-fond);
+    color: var(--jeu-texte);
+    border: 1px solid var(--jeu-principale);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    transition: transform .2s, box-shadow .2s;
+}
+
+.carte-jeu:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.carte-jeu-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+    border-bottom: 3px solid var(--jeu-principale);
+}
+
+/* Clip vidéo : format 16:9 des captures de jeu, sans rognage */
+video.carte-jeu-image {
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    background: #000;
+}
+
+/* Bannière de repli quand il n'y a ni clip ni image */
+.carte-jeu-banniere {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    background:
+        radial-gradient(circle at 30% 20%, color-mix(in srgb, var(--jeu-principale) 35%, transparent), transparent 60%),
+        linear-gradient(135deg, var(--jeu-fond), #000);
+    color: var(--jeu-principale);
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+.carte-jeu-banniere i {
+    font-size: 2.5rem;
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    color: var(--jeu-principale) !important;
+}
+
+.carte-jeu-corps {
+    padding: 1rem 1.25rem 1.25rem;
+}
+
+.carte-jeu-corps h3 {
+    margin: .4rem 0 .5rem;
+    font-size: 1.2rem;
+    color: var(--jeu-principale);
+}
+
+.carte-jeu-corps p {
+    margin: 0;
+    font-size: .95rem;
+    line-height: 1.6;
+}
+
+.carte-jeu-tag {
+    display: inline-block;
+    font-size: .72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    padding: .15rem .6rem;
+    border-radius: 999px;
+    background: var(--jeu-principale);
+    color: var(--jeu-fond);
+}
+
+/* --- Counter-Strike 2 : orange sur gris anthracite --- */
+.jeu-cs2 {
+    --jeu-principale: #F2A33A;
+    --jeu-fond: #14181d;
+    --jeu-texte: #e9eef5;
+}
+
+/* --- Rocket League : bleu et orange --- */
+.jeu-rocket-league {
+    --jeu-principale: #4DA3FF;
+    --jeu-fond: #0d1a33;
+    --jeu-texte: #eef3ff;
+}
+
+.jeu-rocket-league .carte-jeu-image {
+    border-bottom-color: #FF8A2A;
+}
+
+.jeu-rocket-league .carte-jeu-tag {
+    background: linear-gradient(90deg, #4DA3FF, #FF8A2A);
+    color: #fff;
+}
+
+@media (max-width: 560px) {
+    .cartes-jeux {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===== Carte joueurs (sous la carte d'équipe, mêmes couleurs) ===== */
+
+.carte-joueurs-titre {
+    position: relative;
+    margin: .5rem 0 1rem;
+    font-size: 1.25rem;
+    color: var(--equipe-principale);
+}
+
+.carte-joueurs-choix {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    margin-bottom: 1.25rem;
+}
+
+.joueur-btn {
+    font-family: inherit;
+    font-size: .9rem;
+    font-weight: 600;
+    padding: .3rem .9rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: transparent;
+    color: var(--equipe-texte);
+    cursor: pointer;
+    transition: border-color .2s, transform .2s;
+}
+
+.joueur-btn:hover {
+    border-color: var(--equipe-principale);
+    transform: translateY(-1px);
+}
+
+.joueur-btn.actif {
+    background: var(--equipe-principale);
+    border-color: var(--equipe-principale);
+    color: var(--equipe-fond);
+}
+
+.joueur-btn:focus-visible {
+    outline: 2px solid var(--equipe-principale);
+    outline-offset: 2px;
+}
+
+.fiche-joueur {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.25rem;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.fiche-joueur-texte h4 {
+    margin: 0 0 .6rem;
+    font-size: 1.3rem;
+    line-height: 1.3;
+    color: var(--equipe-texte);
+}
+
+.fiche-joueur-pseudo {
+    color: var(--equipe-principale);
+}
+
+.fiche-joueur-role {
+    display: inline-block;
+    font-size: .85rem;
+    font-weight: 700;
+    padding: .2rem .7rem;
+    border-radius: 6px;
+    border: 1px solid var(--equipe-principale);
+    color: var(--equipe-principale);
+}
+
+.fiche-joueur-photo {
+    flex: 0 0 150px;
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #000;
+    border: 2px solid var(--equipe-principale);
+}
+
+.fiche-joueur-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+}
+
+.carte-equipe .fiche-joueur-photo i {
+    font-size: 3.5rem;
+    margin: 0;
+    color: var(--equipe-principale) !important;
+    opacity: .6;
+}
+
+@media (max-width: 560px) {
+    .fiche-joueur {
+        flex-direction: column-reverse;
+        text-align: center;
+    }
+}
+
+.fiche-joueur-description {
+    margin: .9rem 0 0;
+    font-size: .95rem;
+    line-height: 1.6;
+    color: var(--equipe-texte);
+    opacity: .9;
+}
+
+/* ===== Récap musical façon « Wrapped » (page Musique) ===== */
+
+.wrapped {
+    --wr-fond: #141414;
+    --wr-texte: #f4f1ea;
+    --wr-or: #f6c26b;
+    --wr-corail: #ff8a7a;
+    --wr-violet: #a99bff;
+    --wr-menthe: #5fe3b0;
+
+    display: grid;
+    gap: 1rem;
+    margin: 1rem 0;
+    color: var(--wr-texte);
+}
+
+.wr-bloc {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    padding: 1.75rem 1.5rem;
+    border-radius: 20px;
+    background: var(--wr-fond);
+}
+
+/* Halos de couleur flous dans les coins */
+.wr-bloc::before,
+.wr-bloc::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 260px;
+    height: 200px;
+    border-radius: 50%;
+    filter: blur(55px);
+    opacity: .55;
+    pointer-events: none;
+}
+
+.wr-bloc::before { top: -110px; left: -80px; background: radial-gradient(circle, var(--wr-menthe), #2f6bff 60%, transparent 70%); }
+.wr-bloc::after  { bottom: -120px; right: -70px; background: radial-gradient(circle, #ff5a4e, #7b5cff 60%, transparent 70%); }
+
+.wr-titre {
+    margin: 0 0 1rem;
+    font-size: 1.35rem;
+    font-weight: 900;
+    letter-spacing: -.01em;
+}
+
+/* --- 1. Minutes --- */
+.wr-minutes {
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+}
+
+.wr-surtitre,
+.wr-sous-titre {
+    margin: 0;
+    font-weight: 900;
+    font-size: 1.3rem;
+    color: var(--wr-or);
+}
+
+.wr-grand-chiffre {
+    margin: .25rem 0;
+    font-size: clamp(3.2rem, 12vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -.03em;
+    color: var(--wr-or);
+    text-shadow: 0 0 28px rgba(246, 194, 107, .45);
+    font-variant-numeric: tabular-nums;
+}
+
+.wr-texte {
+    max-width: 30rem;
+    margin: 1rem auto 0;
+    color: var(--wr-or);
+    opacity: .9;
+}
+
+/* --- 2. Genres --- */
+.wr-genres .wr-titre { color: var(--wr-corail); }
+
+.wr-genres ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.wr-genres li {
+    display: flex;
+    align-items: baseline;
+    gap: .9rem;
+    padding: .55rem 0;
+    border-top: 1px solid rgba(255, 138, 122, .45);
+    font-size: clamp(1.4rem, 5vw, 1.9rem);
+    font-weight: 900;
+    letter-spacing: -.02em;
+    color: var(--wr-corail);
+}
+
+.wr-genres li:last-child { border-bottom: 1px solid rgba(255, 138, 122, .45); }
+
+.wr-genres li.premier { color: #fff; }
+
+.wr-rang {
+    min-width: 1.2rem;
+    font-size: 1rem;
+    font-weight: 500;
+    opacity: .85;
+}
+
+/* --- 3. Titres et albums --- */
+.wr-colonnes {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+.wr-titres .wr-titre { color: var(--wr-corail); }
+.wr-albums .wr-titre { color: var(--wr-violet); }
+
+.wr-classement {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: .7rem;
+}
+
+.wr-classement li {
+    display: flex;
+    align-items: baseline;
+    gap: .75rem;
+}
+
+.wr-classement strong {
+    display: block;
+    font-weight: 900;
+    font-size: 1.05rem;
+    line-height: 1.2;
+}
+
+.wr-classement small {
+    display: block;
+    font-size: .85rem;
+    opacity: .75;
+    color: var(--wr-texte);
+}
+
+.wr-titres .wr-classement strong,
+.wr-titres .wr-rang { color: var(--wr-corail); }
+.wr-albums .wr-classement strong,
+.wr-albums .wr-rang { color: var(--wr-violet); }
+
+/* --- 4. Artistes : cartes holographiques --- */
+.wr-artistes-bloc .wr-titre { color: var(--wr-violet); }
+
+.wr-artistes {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: .75rem;
+}
+
+.wr-artiste {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: .9rem .6rem 1rem;
+    border-radius: 16px 16px 16px 4px;
+    background:
+        linear-gradient(160deg, rgba(246, 194, 107, .85), rgba(120, 220, 230, .65) 35%, #5b46d6 70%, #3a2a9a);
+    box-shadow: 0 8px 22px rgba(91, 70, 214, .35);
+    text-align: center;
+    transition: transform .2s;
+}
+
+.wr-artiste:hover { transform: translateY(-4px) rotate(-1deg); }
+
+.wr-artiste-numero {
+    align-self: flex-start;
+    font-size: .75rem;
+    font-weight: 900;
+    color: #1a1440;
+}
+
+.wr-artiste-photo {
+    width: 72px;
+    height: 72px;
+    margin: .3rem 0 .6rem;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #111;
+    border: 3px solid rgba(255, 255, 255, .8);
+}
+
+.wr-artiste-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.wr-artiste-photo span {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: #fff;
+}
+
+.wr-artiste-nom {
+    margin: 0 0 .5rem;
+    font-size: 1.05rem;
+    font-weight: 900;
+    line-height: 1.15;
+    color: #fff;
+}
+
+.wr-artiste-stats {
+    width: 100%;
+    margin: 0;
+    padding-top: .45rem;
+    border-top: 1px solid rgba(255, 255, 255, .45);
+    display: grid;
+    gap: .25rem;
+}
+
+.wr-artiste-stats dt {
+    font-size: .6rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: rgba(255, 255, 255, .8);
+}
+
+.wr-artiste-stats dd {
+    margin: 0;
+    font-size: .95rem;
+    font-weight: 800;
+    color: #fff;
+}
+
+.wr-source {
+    margin: 0;
+    font-size: .8rem;
+    text-align: right;
+    color: #666;
+}
+
+body.dark-theme .wr-source {
+    color: #aaa;
+}
+
+@media (max-width: 700px) {
+    .wr-artistes { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ===== Cartes de pays (page Voyage) ===== */
+
+.cartes-pays {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 1rem 0;
+}
+
+.carte-pays {
+    /* Couleur d'accent par défaut, remplacée par le thème de chaque pays */
+    --pays-accent: #96C4D9;
+
+    border-radius: 16px;
+    overflow: hidden;
+    background: #16191f;
+    color: #eef1f6;
+    border: 1px solid color-mix(in srgb, var(--pays-accent) 60%, transparent);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.drapeau {
+    display: inline-block;
+    flex-shrink: 0;
+    height: 1em;
+    line-height: 0;
+    border-radius: 3px;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+
+.drapeau svg {
+    height: 100%;
+    width: auto;
+}
+
+.carte-pays-corps {
+    padding: 1rem 1.25rem 1.25rem;
+}
+
+.carte-pays-entete {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+}
+
+.carte-pays-entete h3 {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    margin: 0;
+    font-size: 1.3rem;
+    color: #fff;
+}
+
+.carte-pays .fa-solid {
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    color: var(--pays-accent) !important;
+}
+
+.carte-pays-annee {
+    font-size: .8rem;
+    font-weight: 700;
+    padding: .15rem .6rem;
+    border-radius: 999px;
+    background: var(--pays-accent);
+    color: #111;
+}
+
+.carte-pays-sous-titre {
+    margin: .2rem 0 0;
+    font-size: .85rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.carte-pays-corps > p:not(.carte-pays-sous-titre) {
+    margin: .75rem 0 0;
+    line-height: 1.6;
+}
+
+.pays-villes {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin: .9rem 0 0;
+    padding: 0;
+}
+
+.pays-villes li {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .25rem .75rem;
+    border-radius: 999px;
+    font-size: .85rem;
+    border: 1px solid color-mix(in srgb, var(--pays-accent) 55%, transparent);
+    background: color-mix(in srgb, var(--pays-accent) 12%, transparent);
+}
+
+.pays-villes i {
+    color: var(--pays-accent);
+    font-size: .75rem;
+}
+
+.pays-photos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: .6rem;
+    margin-top: 1rem;
+}
+
+.pays-photo {
+    margin: 0;
+}
+
+.pays-photo-cadre {
+    aspect-ratio: 4 / 3;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #0d0f13;
+}
+
+.pays-photo-lieu {
+    display: flex;
+    align-items: center;
+    gap: .35rem;
+    margin-top: .4rem;
+    font-size: .8rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.pays-photo-lieu i {
+    font-size: .75rem;
+}
+
+.pays-photo img,
+.pays-photo video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .3s;
+}
+
+.pays-photo:hover img,
+.pays-photo:hover video {
+    transform: scale(1.04);
+}
+
+.pays-photo-vide {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .3rem;
+    height: 100%;
+    padding: .5rem;
+    text-align: center;
+    border: 2px dashed color-mix(in srgb, var(--pays-accent) 50%, transparent);
+    border-radius: 10px;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: .85rem;
+}
+
+.pays-photo-vide i {
+    font-size: 1.5rem;
+}
+
+.pays-photo-vide code {
+    font-size: .65rem;
+    word-break: break-all;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+/* --- Islande --- */
+.pays-islande {
+    --pays-accent: #5B9BE0;
+}
+
+/* --- Portugal --- */
+.pays-portugal {
+    --pays-accent: #3FB37A;
+}
+
+/* --- Tenerife --- */
+.pays-tenerife {
+    --pays-accent: #FFCC00;
+}
+
+@media (max-width: 560px) {
+    .pays-photos { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 560px) {
+    .wr-colonnes { grid-template-columns: 1fr; }
+    .wr-artistes { grid-template-columns: repeat(2, 1fr); }
+}

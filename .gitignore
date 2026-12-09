@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Captures personnelles (Spotify Wrapped), non publiées
+wrapped/
+
+# Images non libres de droits : gardées en local uniquement (copie dans ../images-interets-privees)
+public/images/interets/
