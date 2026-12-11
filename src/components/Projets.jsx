@@ -34,6 +34,14 @@ const dreamTeam = [
   }
 ];
 
+// Sources des images de projets (toutes en CC0 / domaine public, aucune attribution obligatoire) :
+// - cabinet.jpg   : Negative Space, StockSnap — https://stocksnap.io/photo/stethoscope-medical-9M1HWW2JFV
+// - otakulist.jpg : Chuusan777, Flickr (CC0) — https://www.flickr.com/photos/90668495@N04/8314603650
+// - finance.jpg   : rawpixel (CC0) — https://www.rawpixel.com/image/5966624/piggy-bank-finance
+// - blackjack.jpg : rawpixel (CC0) — https://www.rawpixel.com/image/6037672/photo-image-public-domain-free-cards
+// - cs.jpg        : Nilo Velez, WordPress Photos (CC0) — https://wordpress.org/photos/photo/365663b592/
+// - pacman.jpg    : Nilo Velez, WordPress Photos (CC0) — https://wordpress.org/photos/photo/86567ab106/
+// - todolist.png, fractalens.gif : captures de nos propres projets
 const projetsData = [
   {
     id: "fractalens",
@@ -84,7 +92,7 @@ const projetsData = [
     },
     lien: "",
     categories: "personnel",
-    image: "/images/projets/finance.png"
+    image: "/images/projets/finance.jpg"
   },
   {
     id: "blackjack",
@@ -132,7 +140,7 @@ const projetsData = [
     },
     lien: "",
     categories: "universitaire",
-    image: "/images/projets/pacman.png"
+    image: "/images/projets/pacman.jpg"
   }
 ];
 
@@ -207,6 +215,9 @@ function Projets() {
                 <> · <a href={projet.lien} target="_blank" rel="noopener noreferrer">
                   {t("Code sur GitHub", "Code on GitHub")}
                 </a></>
+              )}
+              {!projet.lien && (
+                <> · {t("Code non public", "Code not public")}</>
               )}
               {projet.membres && (
                 <button
