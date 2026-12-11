@@ -15,7 +15,7 @@ function Header ( { theme, setTheme }) {
                 <Link to="/#contact">{lang === 'fr' ? 'Contact' : 'Contact'}</Link>
                 <a href="https://github.com/maxence-beauvais" target="_blank" rel="noopener noreferrer"><i className="fab fa-github"></i>GitHub</a>
                 <a href="https://www.linkedin.com/in/maxence-beauvais/" target="_blank" rel="noopener noreferrer"><i className="fab fa-linkedin"></i>LinkedIn</a>
-                <a href="/pdf/cv.pdf" target="_blank" rel="noopener noreferrer"><i className="fa fa-address-card"></i>CV (PDF)</a>
+                <a href={lang === 'fr' ? "/pdf/cv.pdf" : "/pdf/cv_en.pdf"} target="_blank" rel="noopener noreferrer"><i className="fa fa-address-card"></i>CV (PDF)</a>
             </nav>
             <nav>
                 <select className='center-select' name="themes" id="themes-select" value={theme} onChange={(e) => setTheme(e.target.value)}>
