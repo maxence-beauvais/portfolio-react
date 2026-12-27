@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>To-Do List Pro</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+<h1>To‑Do List Pro</h1>
+
+<div class="topbar">
+<input id="taskInput" placeholder="Nouvelle tâche">
+<input type="date" id="taskDate">
+<select id="taskCategory">
+<option>BUT</option><option>Personnel</option><option>Travail</option><option>Loisirs</option>
+</select>
+<select id="taskPriority">
+<option>Faible</option><option>Moyenne</option><option>Haute</option>
+</select>
+<button onclick="addTask()">Ajouter</button>
+</div>
+
+<div class="controls">
+<input id="search" placeholder="Rechercher..." oninput="render()">
+<button onclick="setFilter('all')">Toutes</button>
+<button onclick="setFilter('todo')">À faire</button>
+<button onclick="setFilter('done')">Terminées</button>
+<button onclick="toggleTheme()">🌙/☀️</button>
+<button onclick="exportJSON()">Exporter JSON</button>
+</div>
+
+<div id="stats"></div>
+<ul id="taskList"></ul>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

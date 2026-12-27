@@ -5,8 +5,10 @@ import './style.css'
 import Header from './components/Header'
 import Accueil from './pages/Accueil'
 import Interet from './pages/Interet'
+import Projet from './pages/Projet'
 import NotFound from './pages/NotFound'
 import { LangContext } from './context/LangContext'
+import { CLE_THEME, themeSombreAppareil } from './utils/preferences'
 
 // À chaque changement de page : défile vers l'ancre (#projets…) si l'URL en a une,
 // sinon remonte en haut de la page.
@@ -29,9 +31,23 @@ function ScrollManager() {
 
 function App() {
 
-  const [theme, setTheme] = useState(() => {
-    return localStorage.getItem('theme') || 'light'
-  })
+  // Thème choisi par le visiteur (null s'il n'a rien choisi) et thème de son appareil
+  const [themeChoisi, setThemeChoisi] = useState(() => localStorage.getItem(CLE_THEME))
+  const [appareilSombre, setAppareilSombre] = useState(() => themeSombreAppareil().matches)
+  const theme = themeChoisi || (appareilSombre ? 'dark' : 'light')
+
+  const setTheme = (choix) => {
+    localStorage.setItem(CLE_THEME, choix)
+    setThemeChoisi(choix)
+  }
+
+  // Suit l'appareil en direct (ex. passage automatique en sombre le soir)
+  useEffect(() => {
+    const media = themeSombreAppareil()
+    const surChangement = (e) => setAppareilSombre(e.matches)
+    media.addEventListener('change', surChangement)
+    return () => media.removeEventListener('change', surChangement)
+  }, [])
 
   useEffect (() => {
     if (theme === 'dark') {
@@ -39,7 +55,6 @@ function App() {
     } else {
       document.body.classList.remove('dark-theme')
     }
-    localStorage.setItem('theme', theme)
   }, [theme])
 
   const { lang } = useContext(LangContext);
@@ -56,6 +71,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Accueil />} />
           <Route path="/interets/:slug" element={<Interet />} />
+          <Route path="/projets/:slug" element={<Projet />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

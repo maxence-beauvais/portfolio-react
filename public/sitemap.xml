@@ -2,11 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://maxence-beauvais-portfolio.netlify.app/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://maxence-beauvais-portfolio.netlify.app/interets/esport</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://maxence-beauvais-portfolio.netlify.app/interets/musique</loc>
@@ -19,5 +19,33 @@
   <url>
     <loc>https://maxence-beauvais-portfolio.netlify.app/interets/voyage</loc>
     <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://maxence-beauvais-portfolio.netlify.app/projets/fractalens</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://maxence-beauvais-portfolio.netlify.app/projets/cabinet-medical</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://maxence-beauvais-portfolio.netlify.app/projets/otakulist</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://maxence-beauvais-portfolio.netlify.app/projets/cuborama</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://maxence-beauvais-portfolio.netlify.app/projets/fractalens-concours</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://maxence-beauvais-portfolio.netlify.app/projets/todo-list</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://maxence-beauvais-portfolio.netlify.app/projets/app-tournament</loc>
+    <lastmod>2026-12-25</lastmod>
   </url>
 </urlset>

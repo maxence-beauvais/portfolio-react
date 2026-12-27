@@ -21,21 +21,24 @@ Site en ligne : <https://maxence-beauvais-portfolio.netlify.app/>
 
 ## Fonctionnalités
 
-- **Thème dynamique (sombre / clair)** : l'état du thème est conservé dans le `localStorage`.
-- **Bilingue FR / EN** : la langue est gérée globalement via un `LangContext` (`createContext` + `useContext`).
+- **Thème dynamique (sombre / clair)** : le site suit le réglage de l'appareil ; si le visiteur choisit un thème, son choix est conservé dans le `localStorage`.
+- **Bilingue FR / EN** : le site s'affiche en français ou en anglais selon le navigateur, et le choix du visiteur est conservé. La langue est gérée globalement via un `LangContext` (`createContext` + `useContext`).
 - **Composants modulaires** : une section = un composant (`Header`, `About`, `Parcours`, `Experiences`, `Competences`, `Projets`, `Atouts`, `Contact`).
-- **Rendu dynamique** : les barres de compétences, les expériences et les cartes de projets sont générées à partir d'objets JavaScript.
-- **Projets filtrables** : affichage de tous les projets, ou seulement des projets universitaires ou personnels, avec une image pour chacun.
-- **Équipes de projet** : pour les projets universitaires en groupe, on peut parcourir les membres de l'équipe (photo et description).
-- **CV téléchargeable** : le CV au format PDF est accessible depuis l'en-tête et la section Contact.
+- **Rendu dynamique** : les compétences, les expériences et les cartes de projets sont générées à partir d'objets JavaScript.
+- **Projets filtrables** : affichage de tous les projets, ou seulement des projets universitaires ou personnels. Chaque carte montre une image et les membres de l'équipe, et mène à la page du projet.
+- **Pages projet** (une route `/projets/:slug`), générées à partir de `src/data/projets.js` : présentation, image ou vidéo, galerie de captures, ma contribution, fonctionnalités et, pour les projets de groupe, les membres de l'équipe à parcourir (photo et description).
+- **Bandeau d'accueil** : photo, recherche de stage (dates, durée, lieu), et accès direct au CV et au contact.
+- **Menu toujours visible**, qui met en avant la section en cours de lecture.
+- **Démo intégrée** : la Todo-List est utilisable directement sur sa page projet (copie dans `public/demos/`).
+- **CV téléchargeable** : le CV au format PDF est accessible depuis le bandeau d'accueil et la section Contact.
 - **Pages « Centres d'intérêt »** (React Router, une route `/interets/:slug`) générées à partir d'un seul fichier de données (`src/data/interets.js`) :
-  - **E-sport** : carte d'équipe (Team Vitality) avec ses titres, onglets photo accessibles au clavier et fiches des joueurs ;
+  - **E-sport** : carte d'équipe (Team Vitality) avec ses titres et fiches des joueurs ;
   - **Musique** : récap de l'année façon « Wrapped », avec un compteur animé de minutes d'écoute ;
   - **Jeux vidéo** : cartes de jeu avec mes propres clips, lus en boucle et sans son ;
-  - **Voyage** : une carte par destination, avec drapeau en SVG, villes visitées et galerie de photos.
+  - **Voyage** : une carte par destination, avec drapeau en SVG, villes visitées et photos à ouvrir en grand.
 - **Référencement (SEO)** : titre, description et URL canonique propres à chaque page, balises Open Graph, `sitemap.xml` et `robots.txt`.
 - **Accessibilité** : textes alternatifs, rôles ARIA, navigation au clavier, et respect du réglage « réduire les animations » (`prefers-reduced-motion`).
-- **Solutions de repli** : si une image est introuvable, le site affiche à la place des initiales, une silhouette ou un cadre adapté, sans image cassée.
+- **Solutions de repli** : si une image est introuvable, le site affiche à la place des initiales ou un cadre adapté, sans image cassée.
 
 ## Installation et lancement
 
@@ -78,7 +81,7 @@ Site en ligne : <https://maxence-beauvais-portfolio.netlify.app/>
    npm run lint
    ```
 
-> **Images non publiées** : les images du dossier `public/images/interets/` (logos, photos de joueurs et d'artistes) ne sont pas libres de droits. Elles sont exclues du dépôt par le `.gitignore` et restent uniquement en local. Sans elles, le site affiche automatiquement ses solutions de repli : c'est ce qui est publié en ligne.
+> **Images non publiées** : les images du dossier `public/images/interets/` (logo, images de jeux et photos d'artistes) ne sont pas libres de droits. Elles sont exclues du dépôt par le `.gitignore` et restent uniquement en local. Sans elles, le site affiche automatiquement ses solutions de repli : c'est ce qui est publié en ligne.
 
 ## Structure du projet
 
@@ -90,6 +93,7 @@ portfolio-react/
 │   │   ├── voyage/        # Mes photos de voyage, un dossier par pays
 │   │   └── interets/      # Images non libres de droits, locales uniquement (.gitignore)
 │   ├── videos/            # Clips de jeu (sans son)
+│   ├── demos/             # Applications à tester sur les pages projet
 │   ├── pdf/
 │   │   └── cv.pdf         # CV téléchargeable
 │   ├── _redirects         # Redirections Netlify (routes React Router)
@@ -99,24 +103,34 @@ portfolio-react/
 │   ├── components/        # Un composant par section
 │   │   ├── About.jsx
 │   │   ├── Atouts.jsx
+│   │   ├── Bandeau.jsx    # Photo et recherche de stage, en haut de l'accueil
 │   │   ├── Competences.jsx
 │   │   ├── Contact.jsx
 │   │   ├── Drapeau.jsx    # Drapeaux SVG de la page Voyage
+│   │   ├── Equipe.jsx     # Membres d'un projet
 │   │   ├── Experiences.jsx
+│   │   ├── Galerie.jsx    # Captures d'un projet, à agrandir
 │   │   ├── Header.jsx
 │   │   ├── Parcours.jsx
 │   │   ├── Projets.jsx
+│   │   ├── Visionneuse.jsx # Image ou vidéo en grand, par-dessus la page
+│   │   ├── VisuelProjet.jsx # Image ou vidéo d'un projet
 │   │   └── Wrapped.jsx    # Récap musical de la page Musique
 │   ├── context/
-│   │   └── LangContext.jsx  # Gestion globale de la langue
+│   │   ├── LangContext.jsx  # Contexte de la langue
+│   │   └── LangProvider.jsx # Fournit la langue à toute l'application
 │   ├── data/
-│   │   └── interets.js    # Contenu des pages Centres d'intérêt (FR / EN)
+│   │   ├── interets.js    # Contenu des pages Centres d'intérêt (FR / EN)
+│   │   └── projets.js     # Contenu des projets et de leurs équipes (FR / EN)
 │   ├── hooks/
 │   │   └── usePageMeta.js # Titre, description et URL canonique par page
 │   ├── pages/
 │   │   ├── Accueil.jsx    # Page principale (toutes les sections)
 │   │   ├── Interet.jsx    # Page d'un centre d'intérêt
-│   │   └── NotFound.jsx   # Page 404
+│   │   ├── NotFound.jsx   # Page 404
+│   │   └── Projet.jsx     # Page d'un projet
+│   ├── utils/
+│   │   └── preferences.js # Langue et thème par défaut selon l'appareil
 │   ├── App.jsx            # Composant racine et routes
 │   ├── App.css
 │   ├── index.css

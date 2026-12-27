@@ -55,32 +55,10 @@ const interets = [
                 { nom: "ESL Pro League S22" },
                 { nom: "StarLadder Budapest Major", major: true }
               ]
-            },
-            // Onglets photo en bas de la carte. Mets les fichiers dans public/images/interets/
-            photos: [
-              {
-                onglet: "Austin Major 2025",
-                src: "/images/interets/vitality-austin-major.jpg",
-                alt: {
-                  fr: "Team Vitality soulève le trophée du BLAST.tv Austin Major 2025",
-                  en: "Team Vitality lifting the BLAST.tv Austin Major 2025 trophy"
-                },
-                credit: "HLTV"
-              },
-              {
-                onglet: "Budapest Major 2025",
-                src: "/images/interets/vitality-budapest-major.jpg",
-                alt: {
-                  fr: "Team Vitality soulève le trophée du StarLadder Budapest Major 2025",
-                  en: "Team Vitality lifting the StarLadder Budapest Major 2025 trophy"
-                },
-                credit: "HLTV"
-              }
-            ]
+            }
           }
         ],
         // Carte joueurs, affichée sous la carte d'équipe, dans les mêmes couleurs ("theme").
-        // Photos : public/images/interets/joueurs/<pseudo en minuscules>.avif (jpg/png marchent aussi). Sans photo, une silhouette s'affiche.
         joueurs: {
           theme: "vitality",
           badge: { fr: "Les joueurs que je suis", en: "The players I follow" },
@@ -91,7 +69,6 @@ const interets = [
               pseudo: "apEX",
               nom: "Madesclaire",
               role: { fr: "Capitaine et stratège (IGL)", en: "In-game leader (IGL)" },
-              photo: "/images/interets/joueurs/apex.avif",
               description: {
                 fr: "C'est lui qui dirige l'équipe pendant la partie : il choisit les stratégies, annonce les décisions à chaque round et s'adapte à l'adversaire. Vétéran de la scène, il apporte aussi son expérience et un style de jeu agressif qui donne le rythme à Vitality.",
                 en: "He leads the team during the match: he chooses the strategies, calls the decisions every round and adapts to the opponent. A veteran of the scene, he also brings his experience and an aggressive style that sets Vitality's pace."
@@ -102,7 +79,6 @@ const interets = [
               pseudo: "ZywOo",
               nom: "Herbaut",
               role: { fr: "AWPer (sniper)", en: "AWPer (sniper)" },
-              photo: "/images/interets/joueurs/zywoo.avif",
               description: {
                 fr: "Il joue avec l'AWP, le fusil de précision, capable d'éliminer un adversaire en un seul tir. Considéré comme l'un des meilleurs joueurs du monde, il tient les positions clés et fait souvent basculer les rounds décisifs. Il a été élu MVP des deux Majors de 2025.",
                 en: 'He plays the AWP, the sniper rifle that can take out an opponent in a single shot. Considered one of the best players in the world, he holds key positions and often swings the decisive rounds. He was named MVP of both 2025 Majors.'
@@ -113,7 +89,6 @@ const interets = [
               pseudo: "ropz",
               nom: "Kool",
               role: { fr: "Rifler (lurker)", en: "Rifler (lurker)" },
-              photo: "/images/interets/joueurs/ropz.avif",
               description: {
                 fr: "Le lurker joue souvent seul, à l'écart du reste de l'équipe, pour surprendre l'adversaire par derrière ou couper ses rotations. Très calme et précis, il est particulièrement fort dans les fins de rounds, quand il faut gagner des duels en infériorité numérique.",
                 en: 'The lurker often plays alone, away from the rest of the team, to catch opponents from behind or cut off their rotations. Calm and precise, he is especially strong at the end of rounds, when duels have to be won while outnumbered.'
@@ -124,7 +99,6 @@ const interets = [
               pseudo: "flameZ",
               nom: "Shushan",
               role: { fr: "Entry fragger", en: "Entry fragger" },
-              photo: "/images/interets/joueurs/flamez.avif",
               description: {
                 fr: "L'entry fragger est le premier à entrer sur un site : son rôle est de prendre le premier duel pour ouvrir le passage à ses coéquipiers. C'est un rôle risqué, qui demande beaucoup d'agressivité et de bons réflexes.",
                 en: 'The entry fragger is the first to step onto a site: his job is to take the first duel and open the way for his teammates. It is a risky role that demands a lot of aggression and sharp reflexes.'
@@ -135,7 +109,6 @@ const interets = [
               pseudo: "mezii",
               nom: "Merriman",
               role: { fr: "Rifler (support)", en: "Rifler (support)" },
-              photo: "/images/interets/joueurs/mezii.avif",
               description: {
                 fr: "Le joueur de soutien met l'équipe dans les meilleures conditions : il lance les grenades (fumigènes, flashs, molotovs), aide ses coéquipiers à entrer sur les sites et s'adapte aux besoins de chaque round. Un rôle moins visible, mais indispensable.",
                 en: 'The support player puts the team in the best position: he throws the utility (smokes, flashes, molotovs), helps his teammates take sites and adapts to what each round needs. A less visible role, but an essential one.'
@@ -321,8 +294,10 @@ const interets = [
       },
       {
         titre: { fr: "Ce que le voyage m'apporte", en: "What travelling brings me" },
+        // photo : facultatif, le titre et le texte s'affichent alors par-dessus
+        photo: "/images/voyage/tenerife/photo-2.jpg",
         texte: {
-          fr: "Chaque voyage m'apprend quelque chose : m'adapter à un pays et à une langue que je ne connais pas, organiser un itinéraire, et surtout aller à la rencontre d'autres cultures. C'est ce qui me donne envie de continuer à découvrir de nouveaux endroits.",
+          fr: "Chaque voyage m'apprend quelque chose\u00a0: m'adapter à un pays et à une langue que je ne connais pas, organiser un itinéraire, et surtout aller à la rencontre d'autres cultures. C'est ce qui me donne envie de continuer à découvrir de nouveaux endroits.",
           en: "Every trip teaches me something: adapting to a country and a language I don't know, planning an itinerary, and above all discovering other cultures. That is what makes me want to keep exploring new places."
         }
       }

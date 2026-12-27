@@ -1,30 +1,278 @@
+/* Le dégradé pastel est trop clair pour du texte sur fond blanc :
+   le thème clair utilise une version plus foncée, le thème sombre garde le pastel. */
+:root {
+    --fond: #fff;
+    --bordure: #ddd;
+    --bleu-texte: #2B7594;
+    --degrade-texte: linear-gradient(135deg, #A845A8, #2B7594);
+}
+
+body.dark-theme {
+    --fond: #1e1e1e;
+    --bordure: #444;
+    --bleu-texte: #96C4D9;
+    --degrade-texte: linear-gradient(135deg, #E2A3E2, #96C4D9);
+}
+
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:5rem}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.6;color:#222;background:#fff}
-.wrap{max-width:760px;margin:0 auto;padding:1.25rem 1rem 3rem}
+.wrap{max-width:1060px;margin:0 auto;padding:0 1rem 3rem}
 a{color:#1a56b0}
-header{padding-bottom:1rem;border-bottom:1px solid #ddd;margin-bottom:1.5rem}
-.center-select {
-    text-align: center;
 
-    border-radius: 15px;
+/* ===== Menu, toujours visible en haut ===== */
 
-    background: linear-gradient(135deg, #E2A3E2, #96C4D9);
-
-    border: none;
-    color: white;
-    padding: 5px 10px;
-    cursor: pointer;
-    font-family: inherit;
+header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: .5rem 1.25rem;
+    padding: .7rem 0;
+    margin-bottom: 1.75rem;
+    background: var(--fond);
+    border-bottom: 1px solid var(--bordure);
+    /* Prolonge le fond jusqu'aux bords de l'écran */
+    box-shadow: 0 0 0 100vmax var(--fond);
+    clip-path: inset(0 -100vmax);
 }
 
-.center-select option {
-    color: black;
-    background-color: white;
+.header-nom {
+    margin-right: auto;
+    font-size: 1.05rem;
+    font-weight: 700;
 }
 
-header nav:nth-of-type(2) {
+.header-liens {
+    display: flex;
+    gap: 1.25rem;
+}
+
+.header-liens a {
+    padding: .2rem 0;
+    border-bottom: 2px solid transparent;
+}
+
+.header-liens a.actif {
+    border-bottom-color: var(--bleu-texte);
+}
+
+.header-actions {
+    display: flex;
+    gap: .4rem;
+}
+
+.header-btn {
+    display: inline-flex;
+    align-items: center;
     justify-content: center;
+    min-width: 38px;
+    height: 34px;
+    padding: 0 .6rem;
+    border: 1px solid rgba(226, 163, 226, 0.6);
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: .85rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.header-btn:hover {
+    border-color: var(--bleu-texte);
+}
+
+.header-btn:focus-visible,
+header a:focus-visible {
+    outline: 2px solid var(--bleu-texte);
+    outline-offset: 2px;
+}
+
+.header-btn i {
+    margin: 0;
+    font-size: 1rem;
+}
+
+/* Sur téléphone : le nom et les boutons défilent, la ligne de liens reste collée en haut. */
+@media (max-width: 700px) {
+    html { scroll-padding-top: 4rem; }
+    header {
+        flex-wrap: wrap;
+        top: -3.1rem;
+        padding-bottom: .45rem;
+    }
+    .header-liens {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        gap: .5rem;
+    }
+}
+
+/* ===== Bandeau de l'accueil ===== */
+
+.bandeau {
+    display: flex;
+    align-items: center;
+    gap: 2.25rem;
+    margin: 0 0 2.25rem;
+}
+
+.bandeau-photo {
+    flex: none;
+    width: 210px;
+    height: 260px;
+    object-fit: cover;
+    object-position: top;
+    border: 3px solid transparent;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #E2A3E2, #96C4D9) border-box;
+}
+
+.bandeau h1 {
+    margin: 0 0 .35rem;
+    padding: 0;
+    border: none;
+    font-size: clamp(2rem, 5vw, 2.9rem);
+    line-height: 1.15;
+}
+
+/* Pas de trait sous le nom, même en thème sombre */
+body.dark-theme .bandeau h1 {
+    border: none;
+}
+
+.bandeau-accroche {
+    font-size: 1.2rem;
+    line-height: 1.45;
+}
+
+.bandeau-infos {
+    list-style: none;
+    margin: 0 0 1.25rem;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem 1.5rem;
+}
+
+.bandeau-boutons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+}
+
+.bandeau-boutons .filtre-btn {
+    padding: .5rem 1.2rem;
+    font-size: 1rem;
+}
+
+@media (max-width: 620px) {
+    .bandeau {
+        flex-direction: column;
+        gap: 1.1rem;
+        text-align: center;
+    }
+    .bandeau-photo {
+        width: 150px;
+        height: 180px;
+    }
+    .bandeau-infos,
+    .bandeau-boutons {
+        justify-content: center;
+    }
+}
+
+/* ===== À propos ===== */
+
+.apropos {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 270px;
+    gap: 1rem 2.5rem;
+}
+
+/* L'icône reste seule à gauche quand le texte passe à la ligne */
+.apropos ul.plain > li {
+    padding-left: 1.75rem;
+    text-indent: -1.75rem;
+}
+
+.apropos ul.plain ul {
+    padding-left: 1.1rem;
+    text-indent: 0;
+}
+
+.apropos ul.plain i {
+    width: 1.35rem;
+    text-indent: 0;
+}
+
+#experiences p {
+    max-width: 78ch;
+}
+
+@media (max-width: 760px) {
+    .apropos { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ===== Étiquettes et compétences ===== */
+
+.etiquettes {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .45rem;
+}
+
+.etiquettes li {
+    padding: .2rem .8rem;
+    font-size: .88rem;
+    border: 1px solid rgba(226, 163, 226, 0.6);
+    border-radius: 999px;
+}
+
+.etiquettes li.fort {
+    border-color: transparent;
+    background: linear-gradient(135deg, #E2A3E2, #96C4D9) border-box;
+    color: #222;
+    font-weight: 600;
+}
+
+/* Le fond est déjà en dégradé : l'icône prend la couleur du texte pour rester visible. */
+.etiquettes li.fort i {
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    color: #222 !important;
+}
+
+body.dark-theme .etiquettes li:not(.fort),
+body.dark-theme .header-btn {
+    border-color: rgba(255, 255, 255, 0.25);
+}
+
+.competences {
+    margin: 0;
+    display: grid;
+    gap: .8rem;
+}
+
+.competences > div {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    align-items: baseline;
+    gap: .35rem 1rem;
+}
+
+.competences dt { font-weight: 600; }
+.competences dd { margin: 0; }
+
+@media (max-width: 560px) {
+    .competences > div { grid-template-columns: minmax(0, 1fr); }
 }
 
 .text-center {
@@ -42,7 +290,7 @@ h1, h2 {
     padding-bottom: .25rem;
     border-bottom: 1px solid #ddd;
     /* Dégradé de texte */
-    background: linear-gradient(135deg, #E2A3E2, #96C4D9);
+    background: var(--degrade-texte);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -50,7 +298,7 @@ h1, h2 {
 }
 
 a {
-    background: linear-gradient(135deg, #E2A3E2, #96C4D9);
+    background: var(--degrade-texte);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -60,86 +308,27 @@ a {
 }
 
 a i {
-    color: #96C4D9;
-}
-
-.bar span {
-    display: block;
-    height: 100%;
-    background: linear-gradient(135deg, #E2A3E2, #96C4D9);
-    border-radius: 4px;
+    color: var(--bleu-texte);
 }
 
 .fa, .fas, .fab, .fa-solid, .fa-brands {
     margin-right: 0.4rem;
-    background: linear-gradient(135deg, #E2A3E2, #96C4D9);
+    background: var(--degrade-texte);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent !important;
     display: inline-block;
 }
 
-.profil-pic {
-    float: right;
-    margin-left: 1.5rem;
-    margin-top: 5rem;
-    margin-bottom: 0.5rem;
-    width: 180px;
-    height: 250px;
-    object-fit: cover;
-    object-position: top;
-    border-radius: 4px;
-    border: 3px solid transparent;
-    background: linear-gradient(135deg, #E2A3E2, #96C4D9);
-    background-origin: border-box;
-    border-radius: 12px;
-}
-
-.clearfix::after {
-    content: "";
-    clear: both;
-    display: table;
-}
-
 h2{font-size:1.25rem;margin:2rem 0 .75rem;padding-bottom:.25rem;border-bottom:1px solid #ddd}
 h3{font-size:1.05rem;margin:0 0 .15rem}
 p{margin:0 0 .75rem}
-nav{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.25rem 1rem}
 .small{color:#666;font-size:.9rem}
 
 ul.plain{list-style:none;padding:0;margin:0}
 ul.plain li{margin-bottom:.25rem}
 ul.plain ul { padding-left: 1.5rem; margin-top: 0.25rem; list-style-type: disc; }
 
-.tools-list {
-    list-style: none;
-    padding: 0;
-    display: flex;
-    gap: 1.5rem;
-    flex-wrap: wrap;
-    margin-top: 0.5rem;
-}
-
-.skill {
-    display: grid;
-    grid-template-columns: 130px 1fr 3rem;
-    gap: .75rem;
-    align-items: center;
-    margin-bottom: .5rem;
-}
-.skill > span {
-    display: flex;
-    align-items: center;
-    white-space: nowrap;
-}
-.bar{background:#e5e5e5;height:8px;border-radius:4px}
-.bar span {
-    display: block;
-    height: 100%;
-    background: linear-gradient(135deg, #E2A3E2, #96C4D9) !important;
-    border-radius: 4px;
-}
-.skill b{font-weight:400;text-align:right}
 article{margin-bottom:1.25rem}
 
 .fa, .fas, .fab, .fa-solid, .fa-brands {
@@ -147,31 +336,7 @@ article{margin-bottom:1.25rem}
 }
 
 @media (max-width:520px){
-    header nav {
-        justify-content: center;
-    }
     .text-center h1{font-size:1.5rem}
-    .profil-pic {
-        float: none;
-        display: block;
-        margin: 0 auto 1rem;
-    }
-    .skill{grid-template-columns:85px 1fr 2.6rem}
-    .skill .bar{
-        width: 200px;
-        margin-left: 25px;
-    }
-    .skill {
-        grid-template-columns: 1fr 2.6rem;
-        gap: .25rem .5rem;
-    }
-    .skill > span { grid-column: 1; }
-    .skill b      { grid-column: 2; }
-    .skill .bar   { grid-column: 1 / -1; width: auto; margin-left: 0;}
-    .filtres {
-        display: flex;
-        flex-wrap: wrap;
-    }
 }
 
 body.dark-theme {
@@ -179,7 +344,6 @@ body.dark-theme {
     color: #e0e0e0;
 }
 
-body.dark-theme header,
 body.dark-theme h1,
 body.dark-theme h2 {
     border-bottom: 1px solid #444;
@@ -187,10 +351,6 @@ body.dark-theme h2 {
 
 body.dark-theme .small {
     color: #aaa;
-}
-
-body.dark-theme .bar {
-    background: #333;
 }
 
 .glass-section {
@@ -244,7 +404,7 @@ body.dark-theme .glass-section {
 .filtre-btn.actif {
     background: linear-gradient(135deg, #E2A3E2, #96C4D9);
     border-color: transparent;
-    color: #fff;
+    color: #222;
 }
 
 body.dark-theme .filtre-btn {
@@ -256,13 +416,7 @@ body.dark-theme .filtre-btn {
 body.dark-theme .filtre-btn.actif {
     background: linear-gradient(135deg, #E2A3E2, #96C4D9);
     border-color: transparent;
-    color: #fff;
-}
-
-.small .filtre-btn {
-    margin-left: .6rem;
-    padding: .15rem .7rem;
-    font-size: .8rem;
+    color: #222;
 }
 
 .equipe {
@@ -281,7 +435,7 @@ body.dark-theme .filtre-btn.actif {
     display: flow-root;
 }
 
-.membre-fiche h4 {
+.membre-fiche h3 {
     margin: 0 0 .5rem;
 }
 
@@ -317,49 +471,345 @@ body.dark-theme .equipe {
     }
 }
 
+#projets {
+    margin: 2.25rem 0;
+}
+
+#projets > h2 {
+    margin-top: 0;
+}
+
+.projets-grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr));
+    gap: 1.1rem;
+}
+
 .projet-image {
-    float: right;
-    width: 200px;
-    height: 150px;
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2.2;
     object-fit: cover;
-    margin: 0 0 .75rem 1.25rem;
-    border-radius: 12px;
+    margin-bottom: .9rem;
+    border-radius: 10px;
     border: 1px solid rgba(226, 163, 226, 0.35);
 }
 
 .projet-carte {
-    display: flow-root;
-    margin-top: 1rem;
-    margin-bottom: 1rem;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 1rem 1.1rem;
+    transition: border-color .2s, transform .2s;
+}
+
+.projet-carte:hover,
+body.dark-theme .projet-carte:hover {
+    border-color: var(--bleu-texte);
+    transform: translateY(-2px);
+}
+
+/* Le lien du titre recouvre toute la carte : un clic n'importe où ouvre la page du projet. */
+.projet-lien::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+}
+
+.projet-lien:focus-visible {
+    outline: none;
+}
+
+.projet-lien:focus-visible::after {
+    outline: 2px solid var(--bleu-texte);
+    outline-offset: 2px;
+}
+
+.projet-lien i {
+    display: inline; /* évite que la flèche passe seule à la ligne */
+    margin: 0 0 0 .25rem;
+    font-size: .85em;
+}
+
+/* Le lien GitHub reste cliquable, au-dessus du lien de la carte. */
+.projet-bas a {
+    position: relative;
+    z-index: 1;
+}
+
+.projet-texte {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.projet-texte > p {
+    margin-bottom: .6rem;
+}
+
+/* Sur deux colonnes, une carte seule sur la dernière ligne prend toute la largeur,
+   avec l'image à gauche et le texte à droite. */
+@media (min-width: 860px) {
+    .projet-carte:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        align-items: center;
+        gap: 1.5rem;
+    }
+    .projet-carte:last-child:nth-child(odd) .projet-image {
+        flex: 0 0 calc(50% - 1.6rem);
+        width: calc(50% - 1.6rem);
+        margin-bottom: 0;
+    }
+    .projet-carte:last-child:nth-child(odd) .projet-bas {
+        margin-top: .4rem;
+    }
+}
+
+.projet-carte .projet-membres {
+    font-size: .88rem;
+    color: #666;
+}
+
+body.dark-theme .projet-carte .projet-membres {
+    color: #bbb;
+}
+
+/* Technologies et lien GitHub, alignés en bas quelle que soit la longueur du texte */
+.projet-bas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem 1rem;
+    width: 100%;
+    margin-top: auto;
+    padding-top: .3rem;
+    font-size: .9rem;
+}
+
+.projets-github {
+    margin: 1.25rem 0 0;
+    text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .projet-carte:hover {
+        transform: none;
+    }
 }
 
 .projet-carte > h3:first-of-type {
     margin-top: 0;
 }
 
-.projet-carte .equipe {
-    clear: both;
-}
-
-@media (max-width: 520px) {
-    .projet-image {
-        float: none;
-        display: block;
-        width: 100%;
-        height: auto;
-        max-height: 200px;
-        margin: 0 0 1rem;
-    }
-}
-
 .filtre-btn:focus-visible {
+    outline: 2px solid var(--bleu-texte);
+    outline-offset: 2px;
+}
+
+/* ===== Galerie de captures (page d'un projet) ===== */
+
+.galerie {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: .9rem;
+}
+
+.galerie-vignette {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: none;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: zoom-in;
+}
+
+.galerie-vignette img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 10px;
+    border: 1px solid rgba(226, 163, 226, 0.6);
+    transition: border-color .2s;
+}
+
+.galerie-vignette:hover img {
+    border-color: var(--bleu-texte);
+}
+
+.galerie-vignette:focus-visible {
+    outline: 2px solid var(--bleu-texte);
+    outline-offset: 3px;
+    border-radius: 10px;
+}
+
+.galerie-vignette span {
+    display: block;
+    margin-top: .35rem;
+    font-size: .85rem;
+    line-height: 1.35;
+}
+
+/* Image en grand (captures des projets et photos de voyage) */
+.visionneuse {
+    width: fit-content;
+    max-width: 94vw;
+    max-height: 94vh;
+    padding: 1rem;
+    border: none;
+    border-radius: 16px;
+    background: #1e1e1e;
+    color: #f2f2f2;
+}
+
+.visionneuse::backdrop {
+    background: rgba(0, 0, 0, 0.75);
+}
+
+.visionneuse figure {
+    margin: 0;
+}
+
+.visionneuse img,
+.visionneuse video {
+    display: block;
+    max-width: 100%;
+    max-height: calc(94vh - 9rem);
+    margin: 0 auto;
+    border-radius: 8px;
+}
+
+.visionneuse figcaption {
+    margin: .75rem 0;
+    text-align: center;
+}
+
+.visionneuse-boutons {
+    display: flex;
+    justify-content: center;
+    gap: .6rem;
+}
+
+.visionneuse-boutons button {
+    min-width: 44px;
+    min-height: 40px;
+    padding: .35rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: .9rem;
+    cursor: pointer;
+}
+
+.visionneuse-boutons button:hover {
+    border-color: #96C4D9;
+}
+
+.visionneuse-boutons button:focus-visible {
     outline: 2px solid #96C4D9;
     outline-offset: 2px;
 }
 
-body.dark-theme .projet-carte .small {
-    color: #bbb;
+/* La fenêtre est toujours sombre : les flèches gardent le dégradé pastel. */
+.visionneuse-boutons i {
+    margin: 0;
+    background: linear-gradient(135deg, #E2A3E2, #96C4D9);
+    -webkit-background-clip: text;
+    background-clip: text;
 }
+
+/* ===== Page d'un projet ===== */
+
+.projet-demo {
+    display: block;
+    width: 100%;
+    height: 560px;
+    margin-bottom: .5rem;
+    border: 1px solid rgba(226, 163, 226, 0.6);
+    border-radius: 12px;
+    background: #f4f4f4;
+}
+
+/* Texte à gauche, image à droite ; l'image passe au-dessus sur mobile. */
+.projet-page {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.projet-page > div {
+    flex: 1;
+    font-size: 1.08rem;
+}
+
+.projet-page-image {
+    display: block;
+    flex: 0 0 45%;
+    width: 45%;
+    height: auto;
+    max-height: 300px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid rgba(226, 163, 226, 0.35);
+}
+
+.projet-blocs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.projet-blocs > .glass-section {
+    margin: 0;
+}
+
+.projet-blocs > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 860px) {
+    .projet-blocs { grid-template-columns: minmax(0, 1fr); }
+}
+
+.projet-page-liste {
+    margin: 0;
+    padding-left: 1.25rem;
+}
+
+.projet-page-liste li {
+    margin-bottom: .35rem;
+}
+
+@media (max-width: 620px) {
+    .projet-page {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .projet-page-image {
+        flex: none;
+        width: 100%;
+        max-height: 260px;
+    }
+}
+
 /* ===== Pages « Centres d'intérêt » ===== */
 
 /* Les liens ont un texte en dégradé (background-clip: text) :
@@ -371,12 +821,12 @@ a.filtre-btn {
 }
 
 /* Pastille active : fond en dégradé, donc l'icône (elle aussi en dégradé)
-   devient invisible. On la met en blanc, comme le texte. */
+   devient invisible. On lui donne la couleur du texte. */
 a.filtre-btn.actif i {
     background: none;
     -webkit-background-clip: border-box;
     background-clip: border-box;
-    color: #fff !important;
+    color: #222 !important;
 }
 
 .interets-nav {
@@ -387,13 +837,131 @@ a.filtre-btn.actif i {
     font-size: .95rem;
 }
 
-.interet > h1:first-child {
+/* En-tête commun aux pages projet et centres d'intérêt */
+.page-entete {
+    margin-bottom: 1.5rem;
+}
+
+.page-entete h1 {
+    margin: 0 0 .4rem;
+    padding: 0 0 .12em; /* évite de rogner le bas des lettres comme « g » */
+    border: none;
+    font-size: clamp(1.7rem, 4vw, 2.3rem);
+    line-height: 1.2;
+}
+
+body.dark-theme .page-entete h1 {
+    border: none;
+}
+
+.page-entete .filtres {
+    margin: 1rem 0 0;
+}
+
+.page-section {
+    margin-bottom: 2rem;
+}
+
+.page-section > h2 {
     margin-top: 0;
-    font-size: 1.6rem;
+}
+
+/* Longueur de ligne confortable à lire */
+.page-section > p {
+    max-width: 78ch;
+}
+
+/* Section illustrée : le texte est posé sur la photo, dans un cadre rose et bleu.
+   La photo s'arrête un peu avant le cadre (--ecart), pour qu'il se voie bien. */
+.section-photo {
+    --ecart: 5px;
+    --voile: 10, 12, 18;
+
+    position: relative;
+    padding: 12.5rem 1.4rem 1.5rem;
+    border: 3px solid transparent;
+    border-radius: 18px;
+    background:
+        linear-gradient(var(--fond), var(--fond)) padding-box,
+        var(--degrade-texte) border-box;
+    color: #fff;
+}
+
+/* Même écart qu'entre deux cartes de pays */
+.page-section:has(+ .section-photo) {
+    margin-bottom: 1rem;
+}
+
+.section-photo > img {
+    position: absolute;
+    top: var(--ecart);
+    left: var(--ecart);
+    width: calc(100% - 2 * var(--ecart));
+    height: 17rem;
+    border-radius: 11px;
+    object-fit: cover;
+    object-position: 50% 53%;
+}
+
+/* Voile sombre sous le texte. Sur téléphone, la photo est en haut et se fond dans le texte. */
+.section-photo::before {
+    content: "";
+    position: absolute;
+    inset: var(--ecart);
+    z-index: 1;
+    border-radius: 11px;
+    background: linear-gradient(180deg, rgba(var(--voile), 0) 8rem, rgba(var(--voile), 0.85) 13rem, rgb(var(--voile)) 16.5rem);
+}
+
+.section-photo > h2,
+.section-photo > p {
+    position: relative;
+    z-index: 2;
+}
+
+.section-photo > h2 {
+    margin: 0 0 .6rem;
+    border-bottom-color: rgba(255, 255, 255, 0.25);
+    font-size: 1.25rem;
+    background-image: linear-gradient(135deg, #E2A3E2, #96C4D9);
+}
+
+.section-photo > p {
+    margin: 0;
+}
+
+/* Dès qu'il y a la place : le texte à gauche, la photo visible à droite */
+@media (min-width: 620px) {
+    .section-photo {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        min-height: 280px;
+        padding: 1.75rem 2rem;
+    }
+    .section-photo > img {
+        height: calc(100% - 2 * var(--ecart));
+    }
+    .section-photo::before {
+        background: linear-gradient(90deg, rgba(var(--voile), 0.93) 38%, rgba(var(--voile), 0.72) 58%, rgba(var(--voile), 0.05) 88%);
+    }
+    .section-photo > h2,
+    .section-photo > p {
+        max-width: 56%;
+    }
+    .section-photo > h2 { font-size: 1.4rem; }
+}
+
+@media (min-width: 860px) {
+    .section-photo > h2 { font-size: 1.6rem; }
+    .section-photo > p { font-size: 1.1rem; line-height: 1.65; }
 }
 
 .interet-resume {
-    font-size: 1.05rem;
+    max-width: 78ch;
+    margin: 0;
+    font-size: 1.1rem;
 }
 
 .interet-image {
@@ -489,7 +1057,7 @@ a.filtre-btn.actif i {
     box-shadow: 0 10px 30px rgba(255, 230, 0, 0.15);
 }
 
-/* Bandes diagonales jaunes en fond, à droite de la carte */
+/* Bandes diagonales jaunes en fond, sur le bord droit de la carte */
 .equipe-vitality::before {
     content: "";
     position: absolute;
@@ -502,6 +1070,9 @@ a.filtre-btn.actif i {
         rgba(255, 230, 0, 0.07) 0 14px,
         transparent 14px 28px
     );
+    /* Fondu vers la gauche : les bandes ne s'arrêtent pas net au milieu du texte */
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 85%);
+    mask-image: linear-gradient(to right, transparent, #000 85%);
     pointer-events: none;
 }
 
@@ -574,97 +1145,6 @@ a.filtre-btn.actif i {
     color: var(--equipe-fond);
 }
 
-/* --- Onglets photo --- */
-.onglets-photos {
-    position: relative;
-    margin-top: 1.5rem;
-}
-
-.onglets-photos [role="tablist"] {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .4rem;
-}
-
-.onglet {
-    font-family: inherit;
-    font-size: .9rem;
-    padding: .45rem 1rem;
-    border-radius: 10px 10px 0 0;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-bottom: none;
-    background: transparent;
-    color: var(--equipe-texte);
-    cursor: pointer;
-}
-
-.onglet i {
-    color: var(--equipe-principale);
-    margin-right: .25rem;
-}
-
-.onglet.actif {
-    background: var(--equipe-principale);
-    border-color: var(--equipe-principale);
-    color: var(--equipe-fond);
-    font-weight: 700;
-}
-
-.onglet.actif i {
-    color: var(--equipe-fond);
-}
-
-.onglet:focus-visible {
-    outline: 2px solid var(--equipe-principale);
-    outline-offset: 2px;
-}
-
-.onglet-panneau {
-    margin: 0;
-    border: 2px solid var(--equipe-principale);
-    border-radius: 0 12px 12px 12px;
-    overflow: hidden;
-    background: #000;
-}
-
-.onglet-panneau img {
-    display: block;
-    width: 100%;
-    max-height: 420px;
-    object-fit: cover;
-}
-
-.onglet-panneau figcaption {
-    font-size: .75rem;
-    padding: .35rem .75rem;
-    color: rgba(255, 255, 255, 0.7);
-    text-align: right;
-}
-
-.photo-a-venir {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: .5rem;
-    height: 220px;
-    padding: 1rem;
-    text-align: center;
-    color: rgba(255, 255, 255, 0.6);
-    font-size: .95rem;
-    background: radial-gradient(circle at center, color-mix(in srgb, var(--equipe-principale) 22%, transparent), transparent 70%);
-}
-
-.photo-a-venir strong {
-    font-size: 1.15rem;
-    color: #fff;
-}
-
-.photo-a-venir i {
-    font-size: 2rem;
-    color: var(--equipe-principale);
-}
-
 /* Les icônes du site ont un dégradé rose/bleu (color: transparent !important) :
    dans les cartes d'équipe, elles prennent la couleur de leur contexte. */
 .carte-equipe .fa-solid,
@@ -675,12 +1155,9 @@ a.filtre-btn.actif i {
     color: inherit !important;
 }
 
-.carte-equipe .carte-equipe-titres li i,
-.carte-equipe .onglet i,
-.carte-equipe .photo-a-venir i { color: var(--equipe-principale) !important; }
+.carte-equipe .carte-equipe-titres li i { color: var(--equipe-principale) !important; }
 
-.carte-equipe .carte-equipe-titres li.major i,
-.carte-equipe .onglet.actif i { color: var(--equipe-fond) !important; }
+.carte-equipe .carte-equipe-titres li.major i { color: var(--equipe-fond) !important; }
 
 /* ===== Cartes de jeu (page Jeux vidéo) ===== */
 
@@ -858,17 +1335,13 @@ video.carte-jeu-image {
 
 .fiche-joueur {
     position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.5rem;
     padding: 1.25rem;
     border-radius: 12px;
     background: rgba(255, 255, 255, 0.04);
     border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.fiche-joueur-texte h4 {
+.fiche-joueur h4 {
     margin: 0 0 .6rem;
     font-size: 1.3rem;
     line-height: 1.3;
@@ -889,45 +1362,47 @@ video.carte-jeu-image {
     color: var(--equipe-principale);
 }
 
-.fiche-joueur-photo {
-    flex: 0 0 150px;
-    height: 150px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 12px;
-    overflow: hidden;
-    background: #000;
-    border: 2px solid var(--equipe-principale);
-}
-
-.fiche-joueur-photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top;
-}
-
-.carte-equipe .fiche-joueur-photo i {
-    font-size: 3.5rem;
-    margin: 0;
-    color: var(--equipe-principale) !important;
-    opacity: .6;
-}
-
-@media (max-width: 560px) {
-    .fiche-joueur {
-        flex-direction: column-reverse;
-        text-align: center;
-    }
-}
-
 .fiche-joueur-description {
     margin: .9rem 0 0;
     font-size: .95rem;
     line-height: 1.6;
     color: var(--equipe-texte);
     opacity: .9;
+}
+
+/* Sur grand écran, les deux cartes se lisent en deux colonnes. */
+@media (min-width: 860px) {
+    .carte-equipe:not(.carte-joueurs) {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.75rem;
+        align-items: center;
+    }
+    .carte-equipe:not(.carte-joueurs) .carte-equipe-saison {
+        margin: 0;
+        padding: 0 0 0 1.75rem;
+        border-top: none;
+        border-left: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .carte-joueurs {
+        display: grid;
+        grid-template-columns: 230px minmax(0, 1fr);
+        gap: 1.75rem;
+    }
+    .carte-joueurs .carte-joueurs-choix {
+        flex-direction: column;
+        margin-bottom: 0;
+    }
+    .carte-joueurs .fiche-joueur {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 1.5rem 2rem;
+    }
+    .carte-joueurs .fiche-joueur-description {
+        font-size: 1.05rem;
+    }
 }
 
 /* ===== Récap musical façon « Wrapped » (page Musique) ===== */
@@ -944,6 +1419,12 @@ video.carte-jeu-image {
     gap: 1rem;
     margin: 1rem 0;
     color: var(--wr-texte);
+}
+
+/* Une seule colonne étroite : les cartes défilent l'une après l'autre, comme le vrai Wrapped */
+.page-section:has(.wrapped) {
+    max-width: 770px;
+    margin-inline: auto;
 }
 
 .wr-bloc {
@@ -1271,7 +1752,7 @@ body.dark-theme .wr-source {
     color: rgba(255, 255, 255, 0.6);
 }
 
-.carte-pays-corps > p:not(.carte-pays-sous-titre) {
+.carte-pays-corps p:not(.carte-pays-sous-titre) {
     margin: .75rem 0 0;
     line-height: 1.6;
 }
@@ -1313,10 +1794,43 @@ body.dark-theme .wr-source {
 }
 
 .pays-photo-cadre {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: none;
     aspect-ratio: 4 / 3;
     border-radius: 10px;
     overflow: hidden;
     background: #0d0f13;
+}
+
+button.pays-photo-cadre {
+    cursor: zoom-in;
+}
+
+button.pays-photo-cadre:focus-visible {
+    outline: 3px solid var(--pays-accent);
+    outline-offset: 2px;
+}
+
+/* Petit repère qui indique que la photo s'ouvre en grand */
+.pays-photo-loupe {
+    position: absolute;
+    top: .5rem;
+    right: .5rem;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.55);
+    font-size: .75rem;
+}
+
+.carte-pays .pays-photo-loupe i {
+    margin: 0;
+    color: #fff !important;
 }
 
 .pays-photo-lieu {
@@ -1374,6 +1888,44 @@ body.dark-theme .wr-source {
 /* --- Islande --- */
 .pays-islande {
     --pays-accent: #5B9BE0;
+}
+
+/* Sur grand écran : texte d'un côté, mosaïque de l'autre (une grande photo et deux petites).
+   Le côté change une carte sur deux. */
+@media (min-width: 860px) {
+    .carte-pays-corps:has(.pays-photos) {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+        gap: 1.5rem;
+        align-items: center;
+        padding: 1.25rem;
+    }
+    .carte-pays:nth-child(even) .carte-pays-corps {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    }
+    .carte-pays:nth-child(even) .pays-photos { order: -1; }
+    .pays-photos {
+        grid-template-columns: 2fr 1fr;
+        grid-template-rows: repeat(2, 145px);
+        margin-top: 0;
+    }
+    .pays-photo:first-child { grid-row: 1 / -1; }
+    .pays-photo { position: relative; }
+    .pays-photo-cadre {
+        height: 100%;
+        aspect-ratio: auto;
+    }
+    /* Le lieu s'affiche sur la photo */
+    .pays-photo-lieu {
+        position: absolute;
+        inset: auto 0 0;
+        margin: 0;
+        padding: 1.4rem .6rem .4rem;
+        border-radius: 0 0 10px 10px;
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+        color: #fff;
+        pointer-events: none; /* un clic sur le nom ouvre aussi la photo */
+    }
 }
 
 /* --- Portugal --- */

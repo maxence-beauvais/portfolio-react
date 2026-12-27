@@ -7,6 +7,7 @@ import interets from '../data/interets'
 import NotFound from './NotFound'
 import Wrapped from '../components/Wrapped'
 import Drapeau from '../components/Drapeau'
+import Visionneuse from '../components/Visionneuse'
 
 // Carte d'équipe : logo à gauche, texte à droite.
 // Si le logo est introuvable, on affiche les initiales de l'équipe à la place.
@@ -45,9 +46,6 @@ function CarteEquipe({ equipe, lang }) {
         </div>
       )}
 
-      {equipe.photos && equipe.photos.length > 0 && (
-        <OngletsPhotos photos={equipe.photos} lang={lang} id={equipe.nom} />
-      )}
     </article>
   )
 }
@@ -66,146 +64,44 @@ CarteEquipe.propTypes = {
         nom: PropTypes.string.isRequired,
         major: PropTypes.bool
       })).isRequired
-    }),
-    photos: PropTypes.array
+    })
   }).isRequired,
   lang: PropTypes.string.isRequired
 };
 
-// Onglets photo : un bouton par photo, une seule photo affichée à la fois.
-// Si une photo est introuvable (ex. en prod, où les photos non libres de droits
-// ne sont pas publiées), un cadre avec le trophée et le nom du tournoi la remplace.
-function OngletsPhotos({ photos, lang, id }) {
-  const [actif, setActif] = useState(0);
-  const [manquantes, setManquantes] = useState({});
-  const prefixe = `photos-${id.replace(/\s+/g, '-').toLowerCase()}`;
-  const photo = photos[actif];
-
-  // Flèches gauche/droite pour passer d'un onglet à l'autre au clavier
-  const surTouche = (e) => {
-    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-    const suivant = (actif + (e.key === 'ArrowRight' ? 1 : -1) + photos.length) % photos.length;
-    setActif(suivant);
-    document.getElementById(`${prefixe}-onglet-${suivant}`)?.focus();
-  };
-
-  return (
-    <div className="onglets-photos">
-      <div role="tablist" aria-label={lang === 'fr' ? "Photos des trophées" : "Trophy photos"} onKeyDown={surTouche}>
-        {photos.map((p, i) => (
-          <button
-            key={p.src}
-            type="button"
-            role="tab"
-            id={`${prefixe}-onglet-${i}`}
-            aria-selected={i === actif}
-            aria-controls={`${prefixe}-panneau`}
-            tabIndex={i === actif ? 0 : -1}
-            className={`onglet${i === actif ? ' actif' : ''}`}
-            onClick={() => setActif(i)}
-          >
-            <i className="fa-solid fa-trophy" aria-hidden="true"></i> {p.onglet}
-          </button>
-        ))}
-      </div>
-
-      <figure
-        role="tabpanel"
-        id={`${prefixe}-panneau`}
-        aria-labelledby={`${prefixe}-onglet-${actif}`}
-        className="onglet-panneau"
-      >
-        {manquantes[photo.src] ? (
-          <div className="photo-a-venir">
-            <i className="fa-solid fa-trophy" aria-hidden="true"></i>
-            <strong>{photo.onglet}</strong>
-            <span>{photo.alt[lang]}</span>
-          </div>
-        ) : (
-          <img
-            src={photo.src}
-            alt={photo.alt[lang]}
-            loading="lazy"
-            onError={() => setManquantes((m) => ({ ...m, [photo.src]: true }))}
-          />
-        )}
-        {photo.credit && !manquantes[photo.src] && (
-          <figcaption>{lang === 'fr' ? "Photo" : "Photo"} : {photo.credit}</figcaption>
-        )}
-      </figure>
-    </div>
-  )
-}
-
-OngletsPhotos.propTypes = {
-  photos: PropTypes.arrayOf(PropTypes.shape({
-    onglet: PropTypes.string.isRequired,
-    src: PropTypes.string.isRequired,
-    alt: PropTypes.object.isRequired,
-    credit: PropTypes.string
-  })).isRequired,
-  lang: PropTypes.string.isRequired,
-  id: PropTypes.string.isRequired
-};
-
-// Photo d'un joueur, avec une silhouette si le fichier est introuvable.
-// La « key » donnée par le parent remet l'état à zéro à chaque changement de joueur.
-function PhotoJoueur({ joueur }) {
-  const [ok, setOk] = useState(Boolean(joueur.photo));
-  const nomComplet = `${joueur.prenom} "${joueur.pseudo}" ${joueur.nom}`;
-
-  return ok ? (
-    <img src={joueur.photo} alt={nomComplet} onError={() => setOk(false)} />
-  ) : (
-    <i className="fa-solid fa-user" aria-hidden="true"></i>
-  )
-}
-
-PhotoJoueur.propTypes = {
-  joueur: PropTypes.shape({
-    prenom: PropTypes.string.isRequired,
-    pseudo: PropTypes.string.isRequired,
-    nom: PropTypes.string.isRequired,
-    photo: PropTypes.string
-  }).isRequired
-};
-
 // Carte joueurs : même style que la carte d'équipe (classe equipe-<theme>),
-// pastilles pour choisir un joueur, puis sa fiche : texte à gauche, photo à droite.
+// pastilles pour choisir un joueur, puis sa fiche.
 function CarteJoueurs({ joueurs, lang }) {
   const [actif, setActif] = useState(0);
   const joueur = joueurs.liste[actif];
 
   return (
     <article className={`carte-equipe carte-joueurs${joueurs.theme ? ` equipe-${joueurs.theme}` : ''}`}>
-      {joueurs.badge && <span className="carte-equipe-badge">{joueurs.badge[lang]}</span>}
-      {joueurs.titre && <h3 className="carte-joueurs-titre">{joueurs.titre}</h3>}
+      <div>
+        {joueurs.badge && <span className="carte-equipe-badge">{joueurs.badge[lang]}</span>}
+        {joueurs.titre && <h3 className="carte-joueurs-titre">{joueurs.titre}</h3>}
 
-      <div className="carte-joueurs-choix" role="group" aria-label={lang === 'fr' ? "Choisir un joueur" : "Choose a player"}>
-        {joueurs.liste.map((j, i) => (
-          <button
-            key={j.pseudo}
-            type="button"
-            className={`joueur-btn${i === actif ? ' actif' : ''}`}
-            aria-pressed={i === actif}
-            onClick={() => setActif(i)}
-          >
-            {j.pseudo}
-          </button>
-        ))}
+        <div className="carte-joueurs-choix" role="group" aria-label={lang === 'fr' ? "Choisir un joueur" : "Choose a player"}>
+          {joueurs.liste.map((j, i) => (
+            <button
+              key={j.pseudo}
+              type="button"
+              className={`joueur-btn${i === actif ? ' actif' : ''}`}
+              aria-pressed={i === actif}
+              onClick={() => setActif(i)}
+            >
+              {j.pseudo}
+            </button>
+          ))}
+        </div>
       </div>
 
       <div className="fiche-joueur" aria-live="polite">
-        <div className="fiche-joueur-texte">
-          <h4>
-            {joueur.prenom} <span className="fiche-joueur-pseudo">&quot;{joueur.pseudo}&quot;</span> {joueur.nom}
-          </h4>
-          <span className="fiche-joueur-role">{joueur.role[lang]}</span>
-          {joueur.description && <p className="fiche-joueur-description">{joueur.description[lang]}</p>}
-        </div>
-        <div className="fiche-joueur-photo">
-          <PhotoJoueur key={joueur.pseudo} joueur={joueur} />
-        </div>
+        <h4>
+          {joueur.prenom} <span className="fiche-joueur-pseudo">&quot;{joueur.pseudo}&quot;</span> {joueur.nom}
+        </h4>
+        <span className="fiche-joueur-role">{joueur.role[lang]}</span>
+        {joueur.description && <p className="fiche-joueur-description">{joueur.description[lang]}</p>}
       </div>
     </article>
   )
@@ -221,7 +117,6 @@ CarteJoueurs.propTypes = {
       pseudo: PropTypes.string.isRequired,
       nom: PropTypes.string.isRequired,
       role: PropTypes.object.isRequired,
-      photo: PropTypes.string,
       description: PropTypes.object
     })).isRequired
   }).isRequired,
@@ -307,45 +202,51 @@ CarteJeu.propTypes = {
   lang: PropTypes.string.isRequired
 };
 
-// Une photo (ou vidéo) de voyage, remplacée par un cadre « Photo à venir » si le
-// fichier n'existe pas encore. En dev, le cadre indique le chemin où mettre le fichier.
+// Une photo (ou vidéo) de voyage : un clic l'affiche en grand et en entier.
+// Si le fichier n'existe pas encore, un cadre « Photo à venir » la remplace ; en dev,
+// il indique le chemin où mettre le fichier.
 // Une vidéo tourne en boucle, sans son, comme les clips des jeux.
-function PhotoVoyage({ photo, lang }) {
+function PhotoVoyage({ photo, lang, onOuvrir }) {
   const [ok, setOk] = useState(true);
   const chemin = photo.video || photo.src;
 
-  let media;
-  if (!ok) {
-    media = (
-      <div className="pays-photo-vide">
-        <i className="fa-solid fa-camera" aria-hidden="true"></i>
-        <span>{lang === 'fr' ? "Photo à venir" : "Photo coming soon"}</span>
-        {import.meta.env.DEV && <code>public{chemin}</code>}
-      </div>
-    );
-  } else if (photo.video) {
-    // Si l'utilisateur a demandé de réduire les animations, pas de lecture auto : il garde les contrôles.
-    const reduire = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    media = (
-      <video
-        src={photo.video}
-        autoPlay={!reduire}
-        loop
-        muted
-        controls={reduire}
-        playsInline
-        preload="metadata"
-        aria-label={photo.alt[lang]}
-        onError={() => setOk(false)}
-      />
-    );
-  } else {
-    media = <img src={photo.src} alt={photo.alt[lang]} loading="lazy" onError={() => setOk(false)} />;
-  }
+  // Si l'utilisateur a demandé de réduire les animations, la vidéo ne démarre pas ici :
+  // il la lance lui-même une fois ouverte en grand.
+  const reduire = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   return (
     <figure className="pays-photo">
-      <div className="pays-photo-cadre">{media}</div>
+      {ok ? (
+        <button
+          type="button"
+          className="pays-photo-cadre"
+          onClick={onOuvrir}
+          aria-label={lang === 'fr' ? `Voir en grand : ${photo.alt.fr}` : `Enlarge: ${photo.alt.en}`}
+        >
+          {photo.video ? (
+            <video
+              src={photo.video}
+              autoPlay={!reduire}
+              loop
+              muted
+              playsInline
+              preload="metadata"
+              onError={() => setOk(false)}
+            />
+          ) : (
+            <img src={photo.src} alt="" loading="lazy" onError={() => setOk(false)} />
+          )}
+          <span className="pays-photo-loupe" aria-hidden="true"><i className="fa-solid fa-expand"></i></span>
+        </button>
+      ) : (
+        <div className="pays-photo-cadre">
+          <div className="pays-photo-vide">
+            <i className="fa-solid fa-camera" aria-hidden="true"></i>
+            <span>{lang === 'fr' ? "Photo à venir" : "Photo coming soon"}</span>
+            {import.meta.env.DEV && <code>public{chemin}</code>}
+          </div>
+        </div>
+      )}
       {photo.lieu && (
         <figcaption className="pays-photo-lieu">
           <i className="fa-solid fa-location-dot" aria-hidden="true"></i>
@@ -363,41 +264,66 @@ PhotoVoyage.propTypes = {
     lieu: PropTypes.object,
     alt: PropTypes.object.isRequired
   }).isRequired,
-  lang: PropTypes.string.isRequired
+  lang: PropTypes.string.isRequired,
+  onOuvrir: PropTypes.func.isRequired
 };
 
 // Carte d'une destination : drapeau + nom, texte, puis photos.
 function CartePays({ pays, lang }) {
+  const [ouverte, setOuverte] = useState(null); // numéro de la photo en grand, null si fermé
+
   return (
     <article className={`carte-pays${pays.theme ? ` pays-${pays.theme}` : ''}`}>
       <div className="carte-pays-corps">
-        <div className="carte-pays-entete">
-          <h3>
-            {pays.theme && <Drapeau pays={pays.theme} nom={lang === 'fr' ? `Drapeau : ${pays.nom.fr}` : `Flag: ${pays.nom.en}`} />}
-            {pays.nom[lang]}
-          </h3>
-          {pays.annee && <span className="carte-pays-annee">{typeof pays.annee === 'string' ? pays.annee : pays.annee[lang]}</span>}
+        <div>
+          <div className="carte-pays-entete">
+            <h3>
+              {pays.theme && <Drapeau pays={pays.theme} nom={lang === 'fr' ? `Drapeau : ${pays.nom.fr}` : `Flag: ${pays.nom.en}`} />}
+              {pays.nom[lang]}
+            </h3>
+            {pays.annee && <span className="carte-pays-annee">{typeof pays.annee === 'string' ? pays.annee : pays.annee[lang]}</span>}
+          </div>
+          {pays.sousTitre && <p className="carte-pays-sous-titre">{pays.sousTitre[lang]}</p>}
+          <p>{pays.texte[lang]}</p>
+          {pays.villes && pays.villes.length > 0 && (
+            <ul className="pays-villes" aria-label={lang === 'fr' ? 'Villes visitées' : 'Cities visited'}>
+              {pays.villes.map((ville) => (
+                <li key={ville.fr}>
+                  <i className="fa-solid fa-location-dot" aria-hidden="true"></i>
+                  {ville[lang]}
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
-        {pays.sousTitre && <p className="carte-pays-sous-titre">{pays.sousTitre[lang]}</p>}
-        <p>{pays.texte[lang]}</p>
-        {pays.villes && pays.villes.length > 0 && (
-          <ul className="pays-villes" aria-label={lang === 'fr' ? 'Villes visitées' : 'Cities visited'}>
-            {pays.villes.map((ville) => (
-              <li key={ville.fr}>
-                <i className="fa-solid fa-location-dot" aria-hidden="true"></i>
-                {ville[lang]}
-              </li>
-            ))}
-          </ul>
-        )}
         {pays.photos && pays.photos.length > 0 && (
           <div className="pays-photos">
-            {pays.photos.map((photo) => (
-              <PhotoVoyage key={photo.video || photo.src}photo={photo} lang={lang} />
+            {pays.photos.map((photo, index) => (
+              <PhotoVoyage
+                key={photo.video || photo.src}
+                photo={photo}
+                lang={lang}
+                onOuvrir={() => setOuverte(index)}
+              />
             ))}
           </div>
         )}
       </div>
+
+      {ouverte !== null && (
+        <Visionneuse
+          medias={pays.photos.map((p) => ({
+            src: p.src,
+            video: p.video,
+            alt: p.alt[lang],
+            legende: p.lieu ? p.lieu[lang] : p.alt[lang]
+          }))}
+          active={ouverte}
+          onChange={setOuverte}
+          onClose={() => setOuverte(null)}
+          lang={lang}
+        />
+      )}
     </article>
   )
 }
@@ -429,66 +355,66 @@ function Interet() {
   if (!interet) return <NotFound />;
 
   return (
-    <>
+    <div className="page">
       <p>
         <Link to="/#atouts" className="retour">
           <i className="fa-solid fa-arrow-left"></i> {lang === 'fr' ? "Retour au portfolio" : "Back to portfolio"}
         </Link>
       </p>
 
-      <section className="glass-section interet">
-        <h1><i className={interet.icone}></i> {interet.titre[lang]}</h1>
+      <div className="page-entete">
+        <h1><i className={interet.icone} aria-hidden="true"></i> {interet.titre[lang]}</h1>
         <p className="interet-resume">{interet.resume[lang]}</p>
+        <nav className="filtres" aria-label={lang === 'fr' ? "Autres centres d'intérêt" : "Other interests"}>
+          {interets.map((i) => (
+            <Link
+              key={i.slug}
+              to={`/interets/${i.slug}`}
+              className={`filtre-btn${i.slug === interet.slug ? ' actif' : ''}`}
+              aria-current={i.slug === interet.slug ? 'page' : undefined}
+            >
+              <i className={i.icone}></i> {i.titre[lang]}
+            </Link>
+          ))}
+        </nav>
+      </div>
 
-        {interet.image && (
-          <img
-            src={interet.image}
-            alt={interet.titre[lang]}
-            className="interet-image"
-            loading="lazy"
-          />
-        )}
+      {interet.image && (
+        <img
+          src={interet.image}
+          alt={interet.titre[lang]}
+          className="interet-image"
+          loading="lazy"
+        />
+      )}
 
-        {interet.sections.map((section) => (
-          <div key={section.titre.fr}>
-            <h2>{section.titre[lang]}</h2>
-            {section.texte && <p>{section.texte[lang]}</p>}
-            {section.equipes && section.equipes.map((equipe) => (
-              <CarteEquipe key={equipe.nom} equipe={equipe} lang={lang} />
-            ))}
-            {section.joueurs && <CarteJoueurs joueurs={section.joueurs} lang={lang} />}
-            {section.pays && (
-              <div className="cartes-pays">
-                {section.pays.map((p) => (
-                  <CartePays key={p.nom.fr} pays={p} lang={lang} />
-                ))}
-              </div>
-            )}
-            {section.wrapped &&<Wrapped donnees={section.wrapped} lang={lang} />}
-            {section.jeux && (
-              <div className="cartes-jeux">
-                {section.jeux.map((jeu) => (
-                  <CarteJeu key={jeu.nom} jeu={jeu} lang={lang} />
-                ))}
-              </div>
-            )}
-          </div>
-        ))}
-      </section>
-
-      <nav className="filtres interets-nav" aria-label={lang === 'fr' ? "Autres centres d'intérêt" : "Other interests"}>
-        {interets.map((i) => (
-          <Link
-            key={i.slug}
-            to={`/interets/${i.slug}`}
-            className={`filtre-btn${i.slug === interet.slug ? ' actif' : ''}`}
-            aria-current={i.slug === interet.slug ? 'page' : undefined}
-          >
-            <i className={i.icone}></i> {i.titre[lang]}
-          </Link>
-        ))}
-      </nav>
-    </>
+      {interet.sections.map((section) => (
+        <section key={section.titre.fr} className={`page-section${section.photo ? ' section-photo' : ''}`}>
+          {section.photo && <img src={section.photo} alt="" loading="lazy" />}
+          <h2>{section.titre[lang]}</h2>
+          {section.texte && <p>{section.texte[lang]}</p>}
+          {section.equipes && section.equipes.map((equipe) => (
+            <CarteEquipe key={equipe.nom} equipe={equipe} lang={lang} />
+          ))}
+          {section.joueurs && <CarteJoueurs joueurs={section.joueurs} lang={lang} />}
+          {section.pays && (
+            <div className="cartes-pays">
+              {section.pays.map((p) => (
+                <CartePays key={p.nom.fr} pays={p} lang={lang} />
+              ))}
+            </div>
+          )}
+          {section.wrapped &&<Wrapped donnees={section.wrapped} lang={lang} />}
+          {section.jeux && (
+            <div className="cartes-jeux">
+              {section.jeux.map((jeu) => (
+                <CarteJeu key={jeu.nom} jeu={jeu} lang={lang} />
+              ))}
+            </div>
+          )}
+        </section>
+      ))}
+    </div>
   )
 }
 
