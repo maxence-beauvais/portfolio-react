@@ -810,6 +810,236 @@ body.dark-theme .projet-carte .projet-membres {
     }
 }
 
+/* ===== Atouts et centres d'intérêt (accueil) ===== */
+
+.atouts-sous-titre {
+    margin-bottom: .85rem;
+}
+
+.atouts {
+    list-style: none;
+    margin: 0 0 2rem;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 2.5rem;
+}
+
+.atouts li {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.atouts h4 {
+    margin: 0;
+    font-size: 1.12rem;
+    line-height: 1.35;
+}
+
+.atouts p {
+    margin: .1rem 0 .2rem;
+}
+
+.atout-icone {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #E2A3E2, #96C4D9);
+    font-size: 1.25rem;
+}
+
+/* Le fond est déjà en dégradé : l'icône prend la couleur du texte pour rester visible. */
+.atout-icone i {
+    margin: 0;
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    color: #222 !important;
+}
+
+@media (max-width: 700px) {
+    .atouts { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Tuiles des centres d'intérêt : en grille par défaut (téléphone, tablette),
+   côte à côte et agrandies au survol dès qu'il y a une souris et la place. */
+.tuiles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+}
+
+.tuile {
+    container-type: inline-size; /* la taille des artistes suit la largeur de la tuile */
+    position: relative;
+    display: block;
+    height: 210px;
+    border-radius: 14px;
+    overflow: hidden;
+    /* Les liens ont un texte en dégradé : on le désactive ici */
+    background: #14121f;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    color: #fff;
+    font-weight: normal;
+}
+
+.tuile:focus-visible {
+    outline: 2px solid var(--bleu-texte);
+    outline-offset: 3px;
+}
+
+.tuile img,
+.tuile video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Voile sombre sous le texte */
+.tuile::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(12, 12, 16, 0) 30%, rgba(12, 12, 16, 0.9) 90%);
+}
+
+.tuile-texte {
+    position: absolute;
+    z-index: 1;
+    left: 14px;
+    right: 14px;
+    bottom: 12px;
+    display: block;
+}
+
+.tuile-titre {
+    display: block;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.tuile-titre i {
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    color: #fff !important;
+}
+
+.tuile-legende {
+    display: block;
+    font-size: .85rem;
+    line-height: 1.4;
+    color: #e6e6e6;
+}
+
+.tuile-resume {
+    display: none;
+}
+
+.tuile-artistes {
+    position: absolute;
+    z-index: 1;
+    top: 10px;
+    left: 14px;
+    font-size: clamp(8px, 7.2cqi, 15px);
+    font-weight: 800;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.tuile-artistes span {
+    display: block;
+    width: fit-content;
+}
+
+.tuile-artistes span:nth-child(1) {
+    font-size: 2.5em;
+    background: linear-gradient(90deg, #F3C4F3, #96C4D9);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.tuile-artistes span:nth-child(2) { font-size: 1.85em; opacity: .92; }
+.tuile-artistes span:nth-child(3) { font-size: 1.6em; opacity: .8; }
+.tuile-artistes span:nth-child(4) { font-size: 1.4em; opacity: .7; }
+.tuile-artistes span:nth-child(5) { font-size: 1.25em; opacity: .6; }
+
+@media (min-width: 480px) {
+    .tuile { height: 240px; }
+}
+
+@media (min-width: 700px) {
+    .tuiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .tuile { height: 260px; }
+}
+
+@media (hover: hover) and (min-width: 900px) {
+    .tuiles {
+        display: flex;
+    }
+    .tuile {
+        flex: 1 1 0;
+        min-width: 0;
+        height: 320px;
+        transition: flex-grow .45s ease;
+    }
+    .tuile.ouverte {
+        flex-grow: 4;
+    }
+    .tuile-titre {
+        white-space: nowrap;
+    }
+    .tuile-titre i {
+        display: block;
+        margin: 0 0 .35rem;
+        font-size: 1.15rem;
+    }
+    .tuile-legende {
+        display: none;
+    }
+    /* Le résumé se déplie sous le titre. Sa largeur est fixe, pour que
+       les lignes ne se recoupent pas pendant l'agrandissement. */
+    .tuile-resume {
+        display: grid;
+        grid-template-rows: 0fr;
+        opacity: 0;
+        transition: grid-template-rows .45s ease, opacity .3s ease;
+    }
+    .tuile.ouverte .tuile-resume {
+        grid-template-rows: 1fr;
+        opacity: 1;
+    }
+    .tuile-resume > span {
+        width: 25rem;
+        overflow: hidden;
+        font-size: .95rem;
+        line-height: 1.5;
+        color: #e6e6e6;
+    }
+    .tuile-resume > span > * {
+        display: block;
+        padding-top: .25rem;
+    }
+    .tuile-resume strong {
+        color: #fff;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tuile,
+    .tuile-resume {
+        transition: none;
+    }
+}
+
 /* ===== Pages « Centres d'intérêt » ===== */
 
 /* Les liens ont un texte en dégradé (background-clip: text) :

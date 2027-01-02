@@ -89,10 +89,11 @@ Site en ligne : <https://maxence-beauvais-portfolio.netlify.app/>
 portfolio-react/
 ├── public/
 │   ├── images/            # Photos (profil, membres d'équipe, image de partage)
+│   │   ├── accueil/       # Illustrations des centres d'intérêt, sur l'accueil
 │   │   ├── projets/       # Images des cartes de projets
 │   │   ├── voyage/        # Mes photos de voyage, un dossier par pays
 │   │   └── interets/      # Images non libres de droits, locales uniquement (.gitignore)
-│   ├── videos/            # Clips de jeu (sans son)
+│   ├── videos/            # Clips de jeu (sans son) et leurs aperçus légers pour l'accueil
 │   ├── demos/             # Applications à tester sur les pages projet
 │   ├── pdf/
 │   │   └── cv.pdf         # CV téléchargeable
@@ -113,6 +114,7 @@ portfolio-react/
 │   │   ├── Header.jsx
 │   │   ├── Parcours.jsx
 │   │   ├── Projets.jsx
+│   │   ├── TuilesInterets.jsx # Centres d'intérêt de l'accueil, qui s'agrandissent au survol
 │   │   ├── Visionneuse.jsx # Image ou vidéo en grand, par-dessus la page
 │   │   ├── VisuelProjet.jsx # Image ou vidéo d'un projet
 │   │   └── Wrapped.jsx    # Récap musical de la page Musique

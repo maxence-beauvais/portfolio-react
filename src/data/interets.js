@@ -4,6 +4,12 @@
 // - icone   : classe FontAwesome (https://fontawesome.com/icons)
 // - image   : facultatif, chemin depuis public/ (ex. "/images/interets/esport.jpg")
 // - sections: autant de blocs { titre, texte } que tu veux
+// Pour la tuile de l'accueil (src/components/TuilesInterets.jsx) :
+// - legende : petite phrase affichée sous le titre, sur téléphone et tablette
+// - visuel  : image de la tuile. Sans elle, la tuile tire au hasard un aperçu de jeu
+//             ("apercu" dans "jeux") ou une photo de voyage ("photos" dans "pays")
+// - cadrage : facultatif, partie du visuel à garder quand la tuile est étroite
+// Les artistes de "wrapped" s'affichent en grand sur la tuile Musique.
 
 const interets = [
   {
@@ -14,6 +20,8 @@ const interets = [
       fr: "L'e-sport, une passion que je suis de près : compétitions, équipes et joueurs.",
       en: "E-sports, a passion I follow closely: competitions, teams and players."
     },
+    legende: { fr: "Supporter de la Team Vitality", en: "Team Vitality supporter" },
+    visuel: "/images/accueil/esport.svg",
     image: "",
     sections: [
       {
@@ -127,6 +135,9 @@ const interets = [
       fr: "La musique m'accompagne au quotidien : près de 60 000 minutes d'écoute en 2026, avec le rap français en tête.",
       en: "Music is part of my daily life: almost 60,000 minutes of listening in 2026, with French rap at the top."
     },
+    legende: { fr: "59 505 min d'écoute en 2026", en: "59,505 min of listening in 2026" },
+    visuel: "/images/accueil/musique.svg",
+    cadrage: "left",
     image: "",
     sections: [
       {
@@ -173,6 +184,7 @@ const interets = [
       fr: "Les jeux vidéo, entre réflexion tactique et maîtrise technique.",
       en: "Video games, between tactical thinking and technical mastery."
     },
+    legende: { fr: "CS2 et Rocket League", en: "CS2 and Rocket League" },
     image: "",
     sections: [
       {
@@ -180,6 +192,8 @@ const interets = [
         // Cartes de jeu : clip (ou image) en haut, texte en dessous.
         // "theme" ajoute la classe CSS jeu-<theme> (couleurs, dans style.css).
         // - clip  : facultatif, ta vidéo de meilleurs moments, dans public/videos/ (mp4, idéalement < 20 Mo)
+        // - apercu : facultatif, version courte et légère du clip pour l'accueil, dans public/videos/.
+        //            Une image du même nom en .jpg s'affiche pendant le chargement.
         // - image : facultatif, image affichée s'il n'y a pas de clip (et aperçu du clip sinon)
         // - icone : icône de la bannière affichée s'il n'y a ni clip ni image
         // Ordre d'affichage : clip, sinon image, sinon bannière aux couleurs du jeu.
@@ -188,6 +202,7 @@ const interets = [
             nom: "Counter-Strike 2",
             theme: "cs2",
             clip: "/videos/cs2-meilleurs-moments.mp4",
+            apercu: "/videos/apercu-cs2.mp4",
             icone: "fa-solid fa-crosshairs",
             tag: { fr: "Tactique", en: "Tactics" },
             texte: {
@@ -199,6 +214,7 @@ const interets = [
             nom: "Rocket League",
             theme: "rocket-league",
             clip: "/videos/rocket-league-meilleurs-moments.mp4",
+            apercu: "/videos/apercu-rocket-league.mp4",
             icone: "fa-solid fa-car",
             tag: { fr: "Mécanique", en: "Mechanics" },
             texte: {
@@ -218,6 +234,7 @@ const interets = [
       fr: "Voyager pour découvrir d'autres cultures, d'autres langues et d'autres paysages.",
       en: "Travelling to discover other cultures, languages and landscapes."
     },
+    legende: { fr: "Islande, Portugal, Tenerife", en: "Iceland, Portugal, Tenerife" },
     image: "",
     sections: [
       {
@@ -232,6 +249,7 @@ const interets = [
         //            Pour une vidéo, mets "video" à la place de "src" (fichier .mp4) :
         //            elle tourne en boucle, sans son, comme les clips des jeux.
         // - lieu   : facultatif, affiché en légende sous la photo/vidéo.
+        // - cadrage : facultatif, partie de la photo à garder sur la tuile de l'accueil ("50% 30%").
         // - villes : facultatif, liste des villes visitées, affichées en pastilles sous le texte.
         pays: [
           {
@@ -246,9 +264,9 @@ const interets = [
               { fr: "Reykjavik", en: "Reykjavik" }
             ],
             photos: [
-              { src: "/images/voyage/islande/photo-1.jpg", lieu: { fr: "Seljalandsfoss", en: "Seljalandsfoss" }, alt: { fr: "La cascade de Seljalandsfoss sous la neige", en: "Seljalandsfoss waterfall in the snow" } },
-              { src: "/images/voyage/islande/photo-2.jpg", lieu: { fr: "Aurores boréales", en: "Northern lights" }, alt: { fr: "Aurore boréale au-dessus de la mer, la nuit", en: "Northern lights over the sea at night" } },
-              { src: "/images/voyage/islande/photo-3.jpg", lieu: { fr: "Skógafoss", en: "Skógafoss" }, alt: { fr: "La cascade de Skógafoss avec un arc-en-ciel", en: "Skógafoss waterfall with a rainbow" } }
+              { src: "/images/voyage/islande/photo-1.jpg", cadrage: "50% 34%", lieu: { fr: "Seljalandsfoss", en: "Seljalandsfoss" }, alt: { fr: "La cascade de Seljalandsfoss sous la neige", en: "Seljalandsfoss waterfall in the snow" } },
+              { src: "/images/voyage/islande/photo-2.jpg", cadrage: "50% 42%", lieu: { fr: "Aurores boréales", en: "Northern lights" }, alt: { fr: "Aurore boréale au-dessus de la mer, la nuit", en: "Northern lights over the sea at night" } },
+              { src: "/images/voyage/islande/photo-3.jpg", cadrage: "50% 72%", lieu: { fr: "Skógafoss", en: "Skógafoss" }, alt: { fr: "La cascade de Skógafoss avec un arc-en-ciel", en: "Skógafoss waterfall with a rainbow" } }
             ]
           },
           {
@@ -268,8 +286,8 @@ const interets = [
             ],
             photos: [
               { video: "/images/voyage/portugal/video-1.mp4", lieu: { fr: "Nazaré", en: "Nazaré" }, alt: { fr: "Vue sur la plage de Nazaré depuis les hauteurs du Sítio", en: "View over Nazaré beach from the Sítio hilltop" } },
-              { src: "/images/voyage/portugal/photo-2.jpg", lieu: { fr: "Palais de Pena, Sintra", en: "Pena Palace, Sintra" }, alt: { fr: "Le palais de Pena à Sintra, ses tours jaunes et rouges", en: "Pena Palace in Sintra, with its yellow and red towers" } },
-              { src: "/images/voyage/portugal/photo-3.jpg", lieu: { fr: "Praia da Luz, Algarve", en: "Praia da Luz, Algarve" }, alt: { fr: "La baie de Praia da Luz et ses falaises, en Algarve", en: "The bay of Praia da Luz and its cliffs, in the Algarve" } }
+              { src: "/images/voyage/portugal/photo-2.jpg", cadrage: "8% 50%", lieu: { fr: "Palais de Pena, Sintra", en: "Pena Palace, Sintra" }, alt: { fr: "Le palais de Pena à Sintra, ses tours jaunes et rouges", en: "Pena Palace in Sintra, with its yellow and red towers" } },
+              { src: "/images/voyage/portugal/photo-3.jpg", cadrage: "10% 50%", lieu: { fr: "Praia da Luz, Algarve", en: "Praia da Luz, Algarve" }, alt: { fr: "La baie de Praia da Luz et ses falaises, en Algarve", en: "The bay of Praia da Luz and its cliffs, in the Algarve" } }
             ]
           },
           {
@@ -286,8 +304,8 @@ const interets = [
             ],
             photos: [
               { src: "/images/voyage/tenerife/photo-1.jpg", lieu: { fr: "Parc García Sanabria, Santa Cruz", en: "García Sanabria Park, Santa Cruz" }, alt: { fr: "Palmiers et fontaine du parc García Sanabria à Santa Cruz de Tenerife", en: "Palm trees and fountain in García Sanabria Park, Santa Cruz de Tenerife" } },
-              { src: "/images/voyage/tenerife/photo-2.jpg", lieu: { fr: "Sommet du Teide", en: "Summit of Mount Teide" }, alt: { fr: "Au sommet du Teide, avec La Gomera et La Palma à l'horizon", en: "At the summit of Mount Teide, with La Gomera and La Palma on the horizon" } },
-              { src: "/images/voyage/tenerife/photo-3.jpg", lieu: { fr: "Playa de Las Teresitas", en: "Las Teresitas beach" }, alt: { fr: "La plage de Las Teresitas et sa montagne, près de Santa Cruz", en: "Las Teresitas beach and its mountain, near Santa Cruz" } }
+              { src: "/images/voyage/tenerife/photo-2.jpg", cadrage: "72% 50%", lieu: { fr: "Sommet du Teide", en: "Summit of Mount Teide" }, alt: { fr: "Au sommet du Teide, avec La Gomera et La Palma à l'horizon", en: "At the summit of Mount Teide, with La Gomera and La Palma on the horizon" } },
+              { src: "/images/voyage/tenerife/photo-3.jpg", cadrage: "30% 50%", lieu: { fr: "Playa de Las Teresitas", en: "Las Teresitas beach" }, alt: { fr: "La plage de Las Teresitas et sa montagne, près de Santa Cruz", en: "Las Teresitas beach and its mountain, near Santa Cruz" } }
             ]
           }
         ]
