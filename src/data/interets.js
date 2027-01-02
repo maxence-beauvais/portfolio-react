@@ -194,6 +194,9 @@ const interets = [
         // - clip  : facultatif, ta vidéo de meilleurs moments, dans public/videos/ (mp4, idéalement < 20 Mo)
         // - apercu : facultatif, version courte et légère du clip pour l'accueil, dans public/videos/.
         //            Une image du même nom en .jpg s'affiche pendant le chargement.
+        // - mention : facultatif, texte demandé par l'éditeur du jeu, affiché en petit partout où le clip
+        //            apparaît. Celui d'Epic est officiel, ne pas le modifier (règle 1.10) :
+        //            https://legal.epicgames.com/epicgames/fan-art-policy
         // - image : facultatif, image affichée s'il n'y a pas de clip (et aperçu du clip sinon)
         // - icone : icône de la bannière affichée s'il n'y a ni clip ni image
         // Ordre d'affichage : clip, sinon image, sinon bannière aux couleurs du jeu.
@@ -215,6 +218,10 @@ const interets = [
             theme: "rocket-league",
             clip: "/videos/rocket-league-meilleurs-moments.mp4",
             apercu: "/videos/apercu-rocket-league.mp4",
+            mention: {
+              fr: "Des parties des supports utilisés sont des marques déposées et/ou des travaux soumis aux droits d’auteur d’Epic Games, Inc. Tous droits réservés par Epic. Ce produit n’est pas officiel et n’a pas l'approbation d'Epic.",
+              en: "Portions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic."
+            },
             icone: "fa-solid fa-car",
             tag: { fr: "Mécanique", en: "Mechanics" },
             texte: {

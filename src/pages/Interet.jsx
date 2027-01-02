@@ -8,6 +8,7 @@ import NotFound from './NotFound'
 import Wrapped from '../components/Wrapped'
 import Drapeau from '../components/Drapeau'
 import Visionneuse from '../components/Visionneuse'
+import MentionJeu from '../components/MentionJeu'
 
 // Carte d'équipe : logo à gauche, texte à droite.
 // Si le logo est introuvable, on affiche les initiales de l'équipe à la place.
@@ -406,11 +407,14 @@ function Interet() {
           )}
           {section.wrapped &&<Wrapped donnees={section.wrapped} lang={lang} />}
           {section.jeux && (
-            <div className="cartes-jeux">
-              {section.jeux.map((jeu) => (
-                <CarteJeu key={jeu.nom} jeu={jeu} lang={lang} />
-              ))}
-            </div>
+            <>
+              <div className="cartes-jeux">
+                {section.jeux.map((jeu) => (
+                  <CarteJeu key={jeu.nom} jeu={jeu} lang={lang} />
+                ))}
+              </div>
+              {section.jeux.map((jeu) => <MentionJeu key={jeu.nom} jeu={jeu} lang={lang} />)}
+            </>
           )}
         </section>
       ))}

@@ -112,6 +112,7 @@ portfolio-react/
 │   │   ├── Experiences.jsx
 │   │   ├── Galerie.jsx    # Captures d'un projet, à agrandir
 │   │   ├── Header.jsx
+│   │   ├── MentionJeu.jsx # Mention légale demandée par l'éditeur d'un jeu
 │   │   ├── Parcours.jsx
 │   │   ├── Projets.jsx
 │   │   ├── TuilesInterets.jsx # Centres d'intérêt de l'accueil, qui s'agrandissent au survol

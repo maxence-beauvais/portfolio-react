@@ -2,6 +2,7 @@ import { useState } from 'react'
 import PropTypes from 'prop-types'
 import { Link } from 'react-router-dom'
 import interets from '../data/interets'
+import MentionJeu from './MentionJeu'
 
 const auHasard = (liste) => liste[Math.floor(Math.random() * liste.length)];
 
@@ -10,7 +11,10 @@ function choisirVisuel(interet) {
   if (interet.visuel) return { src: interet.visuel, cadrage: interet.cadrage };
 
   const apercus = interet.sections.flatMap((s) => s.jeux ?? []).filter((j) => j.apercu);
-  if (apercus.length > 0) return { video: auHasard(apercus).apercu };
+  if (apercus.length > 0) {
+    const jeu = auHasard(apercus);
+    return { video: jeu.apercu, jeu };
+  }
 
   // Les vidéos de voyage n'ont pas de "src" : on ne garde que les photos.
   const photos = interet.sections.flatMap((s) => s.pays ?? []).flatMap((p) => p.photos ?? []).filter((p) => p.src);
@@ -77,32 +81,36 @@ function TuilesInterets({ lang }) {
 
   // Tiré une seule fois par visite, pour que les visuels ne changent pas au survol.
   const [visuels] = useState(() => Object.fromEntries(interets.map((i) => [i.slug, choisirVisuel(i)])));
+  const jeux = Object.values(visuels).flatMap((v) => v.jeu ?? []);
 
   return (
-    <div className="tuiles">
-      {interets.map((i) => (
-        <Link
-          key={i.slug}
-          to={`/interets/${i.slug}`}
-          className={`tuile${i.slug === ouverte ? ' ouverte' : ''}`}
-          onMouseEnter={() => setOuverte(i.slug)}
-          onFocus={() => setOuverte(i.slug)}
-        >
-          <VisuelTuile visuel={visuels[i.slug]} />
-          <ArtistesTuile interet={i} />
-          <span className="tuile-texte">
-            <span className="tuile-titre"><i className={i.icone} aria-hidden="true"></i>{i.titre[lang]}</span>
-            <span className="tuile-legende">{i.legende[lang]}</span>
-            <span className="tuile-resume">
-              <span>
-                <span>{i.resume[lang]}</span>
-                <strong>{lang === 'fr' ? "Découvrir" : "Discover"} →</strong>
+    <>
+      <div className="tuiles">
+        {interets.map((i) => (
+          <Link
+            key={i.slug}
+            to={`/interets/${i.slug}`}
+            className={`tuile${i.slug === ouverte ? ' ouverte' : ''}`}
+            onMouseEnter={() => setOuverte(i.slug)}
+            onFocus={() => setOuverte(i.slug)}
+          >
+            <VisuelTuile visuel={visuels[i.slug]} />
+            <ArtistesTuile interet={i} />
+            <span className="tuile-texte">
+              <span className="tuile-titre"><i className={i.icone} aria-hidden="true"></i>{i.titre[lang]}</span>
+              <span className="tuile-legende">{i.legende[lang]}</span>
+              <span className="tuile-resume">
+                <span>
+                  <span>{i.resume[lang]}</span>
+                  <strong>{lang === 'fr' ? "Découvrir" : "Discover"} →</strong>
+                </span>
               </span>
             </span>
-          </span>
-        </Link>
-      ))}
-    </div>
+          </Link>
+        ))}
+      </div>
+      {jeux.map((jeu) => <MentionJeu key={jeu.nom} jeu={jeu} lang={lang} />)}
+    </>
   )
 }
 
